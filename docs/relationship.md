@@ -43,7 +43,7 @@
 ## 6. 대화 평가
 
 - **매 턴** 응답이 끝난 뒤 비동기로 평가를 한 번 한다. 결과는 다음 턴부터 반영된다.
-- 평가는 대화 모델을 그대로 쓰되, llama-server의 **평가 전용 슬롯**을 둬서 대화 쪽 프롬프트 캐시를 깨지 않게 한다.
+- 평가는 대화 모델을 그대로 쓰되, 방금 쓴 대화 프롬프트를 이어 쓰는 형태로 만들어 프롬프트 캐시를 재사용한다. 대화가 들어오면 평가는 뒤로 미뤄진다 ([architecture.md](architecture.md) 5.2).
 - 평가는 점수를 매기지 않고 **분류만** 한다. 출력은 GBNF로 형식을 강제한 JSON이다.
 
 ```json
@@ -52,7 +52,8 @@
   "repetitive": false,
   "apology": false,
   "confession": false,
-  "confession_reply": null
+  "confession_reply": null,
+  "crisis": false
 }
 ```
 
@@ -63,6 +64,7 @@
 | `apology` | 사과를 했는가 |
 | `confession` | 유저가 연애 감정을 고백했는가 |
 | `confession_reply` | 캐릭터의 고백에 대한 유저의 답: `accept` / `decline` / `null` |
+| `crisis` | 위기 상황으로 보이는가. 응답 전 분류가 놓친 경우를 받친다 ([safety.md](safety.md) 4절) |
 
 | 분류 | 예 | 점수 단위 |
 |---|---|---|

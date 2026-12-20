@@ -24,7 +24,8 @@ $llamaArgs = @(
     "--parallel", "1",
     "--cache-type-k", $CacheType,
     "--cache-type-v", $CacheType,
-    "--jinja"
+    "--jinja",
+    "--reasoning-budget", "0"   # 추론(thinking) 모드 끄기 (D13: 대화에는 쓰지 않음)
 )
 if ($CacheType -ne "f16") { $llamaArgs += @("-fa", "on") }   # V 캐시 양자화에는 flash attention 필요
 

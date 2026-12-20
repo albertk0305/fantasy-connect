@@ -1,0 +1,105 @@
+# 캐릭터 정의서 템플릿
+# 작성 규칙과 항목 설명: docs/character-guide.md
+# 주석의 [방식/빈도] 표시
+#   방식: 항상 | 조건부 | 코드
+#   빈도: 고정 | 가끔 | 자주
+
+# ── meta [코드] ────────────────────────────────
+meta:
+  id: ""                      # 영문 소문자
+  emotions:                   # 7~10개, 겉으로 보이는 표정 기준
+    - { name: neutral, image: "" }
+    - { name: happy,   image: "" }
+    # ...
+  schedule:                   # [코드 → 조건부/자주] 요일별 생활 시간표
+    weekday:
+      - { from: "07:00", to: "09:00", activity: "" }
+      # ...
+    weekend:
+      - { from: "", to: "", activity: "" }
+
+# ── identity [항상/고정] ──────────────────────
+identity:
+  name: ""
+  age: 22                     # 성인
+  appearance: ""              # 짧게
+  background: ""              # 몇 줄 이내. 자세한 배경은 기획서에
+  connection: ""              # 매개체와 연결된 경위
+
+# ── personality [항상/고정] ───────────────────
+personality:
+  traits:                     # 행동으로 쓴 성격 3~6줄
+    - ""
+  patterns:                   # 캐릭터 고유의 반복 행동
+    - ""
+
+# ── knowledge [항상/고정] ─────────────────────
+knowledge:
+  proper_nouns:               # 5~8개 이내
+    - { name: "", desc: "" }
+  unknown_defaults:           # 아직 풀리지 않은 떡밥의 기본 답
+    - ""
+
+# ── relationship (언어 무관 부분) [코드] ──────
+relationship:
+  stages:                     # 3~5개. 이름·말투·예시는 lang.ko.relationship에
+    - { id: stage1, min: 0 }
+    - { id: stage2, min: 0 }
+    - { id: stage3, min: 0 }
+  secrets:                    # 해제 문턱만. 내용은 lang.ko.relationship.secrets에
+    - { id: "", unlock: 0 }
+
+# ── 언어별 [lang.<언어>] ──────────────────────
+lang:
+  ko:
+    # [항상/고정]
+    speech: ""                # 말투 규칙
+    texting:
+      allow: []               # 예: ["ㅠㅠ", "느낌표 여러 개"]
+      deny: []                # 예: ["ㅋㅋ", "이모지"]
+    forbidden: []             # 금지 표현
+    deflection:               # 모르는 것을 피하는 방식
+      rule: ""
+      examples: [""]
+    safety: ""                # 성적인 요청을 캐릭터답게 거절하는 방식 1~2줄
+
+    # [조건부/가끔]
+    relationship:
+      stages:
+        stage1:
+          name: ""
+          call_user: ""       # 호칭
+          speech: ""
+          attitude: ""
+          examples:           # 3~5개, 각 2~4번 주고받기, 실제 출력 형식
+            - |
+              유저:
+              [neutral]
+      hurt: ""
+      lover:
+        call_user: ""
+        speech: ""
+        attitude: ""
+      confession:
+        too_early: ""
+        invite: ""
+        declined: ""
+      secrets:
+        # <secret id>: { content: "", reveal: "" }
+
+    # 장면
+    scenes:
+      first_meeting: |        # [코드/고정] 그대로 보여주는 대사, 감정 태그 포함
+        [surprised]
+      greetings:              # [조건부/자주] 경과 시간 구간별
+        just_now:  { direction: "", examples: [""] }
+        same_day:  { direction: "", examples: [""] }
+        days:      { direction: "", examples: [""] }
+        long:      { direction: "", examples: [""] }
+      gauge:
+        signal: ""            # [조건부/자주] 한계가 다가올 때
+        farewell: ""          # [조건부/자주] 한계에 다다라 작별
+      goodbye: ""             # [조건부/자주] 유저가 떠날 때
+
+    # [항상/고정] 프롬프트 맨 끝. 1~2줄, 20~40토큰
+    anchor: ""

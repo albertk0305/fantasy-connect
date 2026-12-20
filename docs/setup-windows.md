@@ -15,9 +15,10 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 
 ## 2. llama.cpp (Windows CUDA 빌드)
 
-1. [llama.cpp 릴리스 페이지](https://github.com/ggml-org/llama.cpp/releases/latest)에서 내려받는다.
-   - `llama-b<번호>-bin-win-cuda-12.x-x64.zip`
-   - `cudart-llama-bin-win-cuda-12.x-x64.zip` (있으면. CUDA 런타임 DLL)
+1. [llama.cpp 릴리스 페이지](https://github.com/ggml-org/llama.cpp/releases/latest)의 Windows 항목에서 **두 개**를 내려받는다.
+   - **Windows x64 (CUDA 13)** — 프로그램
+   - 바로 옆의 **CUDA 13.5 DLLs** — CUDA 런타임
+   - 드라이버(`nvidia-smi`의 CUDA 버전)가 13.x 이상이면 CUDA 13, 그보다 낮으면 CUDA 12 + CUDA 12.4 DLLs를 받는다.
 2. 두 파일을 **같은 폴더** `D:\Projects\FantasyConnect\bin\llama\`에 압축을 푼다 (`bin/`은 git 제외).
 3. 확인:
    ```powershell
@@ -91,7 +92,7 @@ uv run python scripts/check_roundtrip.py
 
 | 증상 | 확인할 것 |
 |---|---|
-| `llama-server.exe` 실행 시 DLL 오류 | cudart zip을 같은 폴더에 풀었는지 |
+| `llama-server.exe` 실행 시 DLL 오류 | CUDA DLLs zip을 같은 폴더에 풀었는지 |
 | 모델이 GPU에 다 안 올라감 / 메모리 부족 | `-Ctx`를 줄이거나 `-CacheType q8_0`, GPU 쓰는 프로그램 끄기 |
 | `/api/health`에서 `llm: unavailable` | llama-server가 모델을 다 올렸는지 (첫 실행은 몇십 초 걸림), 포트 8080 |
 | `check_sqlite_vec.py` 실패 | `uv run`으로 실행했는지 (시스템 Python 3.10이 아니라 uv의 Python을 써야 함) |

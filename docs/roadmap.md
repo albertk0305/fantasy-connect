@@ -41,17 +41,16 @@ M1a 캐릭터 최소판         ┘
 
 ## M0. 환경 구축
 
-- [ ] `.gitignore`: GGUF 파일, `data/`, 비밀값이 든 설정, Python과 Node 산출물
-- [ ] llama.cpp Windows용 CUDA 빌드 설치, `llama-server` 실행 확인
-- [ ] 기준선 모델 GGUF 하나로 간단한 요청과 응답 확인
-- [ ] **VRAM 측정**: 슬롯 1개에서 컨텍스트 크기별 사용량. 부족하면 KV 캐시 양자화(q8_0) 확인
-- [ ] uv로 Python 프로젝트 생성. `core`와 `server`를 처음부터 나눠서 시작
-- [ ] 설정 파일 구조 (`config/`)
-- [ ] Vite + Svelte(TypeScript) 프론트 생성. UI 문구는 `src/locales/ko.json`에
-- [ ] Windows Python에서 SQLite 확장(sqlite-vec) 로딩 확인
-- [ ] 정의서 검사 스크립트 (토큰 수, 감정 개수, 단계 개수, 감정 태그) — [character-guide.md](character-guide.md) 7절
+- [x] `.gitignore`: GGUF 파일, `data/`, 비밀값이 든 설정, Python과 Node 산출물
+- [x] llama.cpp Windows용 CUDA 빌드 설치, `llama-server` 실행 확인
+- [x] 기준선 모델 GGUF 하나로 간단한 요청과 응답 확인
+- [x] **VRAM 측정**: 슬롯 1개, 컨텍스트 8192에서 6.9GB/8GB (D28). 더 큰 컨텍스트는 M1에서 모델을 정한 뒤 측정
+- [x] uv로 Python 프로젝트 생성. `core`와 `server`를 처음부터 나눠서 시작
+- [x] 설정 파일 구조 (`config/`)
+- [x] Vite + Svelte(TypeScript) 프론트 생성. UI 문구는 `src/locales/ko.json`에
+- [x] Windows Python에서 SQLite 확장(sqlite-vec) 로딩 확인
 
-**완료 기준**: llama-server, server, 프론트 개발 서버가 각각 뜨고, server에서 core를 거쳐 llama-server로 요청을 보내 응답을 받을 수 있다.
+**완료 (2026-12-20)** — **완료 기준**: llama-server, server, 프론트 개발 서버가 각각 뜨고, server에서 core를 거쳐 llama-server로 요청을 보내 응답을 받을 수 있다.
 
 ## M1a. 캐릭터 최소판
 
@@ -61,6 +60,7 @@ M1의 비교에 필요한 만큼만 쓴다. 나머지는 M4 전에 채운다.
 - [ ] 정의서 최소판: `identity`, `personality`, `knowledge`, `lang.ko`의 말투, `anchor`, `safety`
 - [ ] 관계 단계는 **첫 단계와 마지막 단계**의 예시만 (말투 전환과 츤데레 비교용)
 - [ ] **감정 목록 확정** → 그림 작업 시작 (아래 "그림 작업")
+- [ ] 정의서 검사 스크립트 (토큰 수, 감정 개수, 단계 개수, 감정 태그) — [character-guide.md](character-guide.md) 7절
 
 **완료 기준**: 두 정의서로 모델 비교를 돌릴 수 있고, 검사 스크립트를 통과한다.
 

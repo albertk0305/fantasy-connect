@@ -1,0 +1,20 @@
+[project]
+name = "fantasy-connect"
+version = "0.0.0"
+requires-python = ">=3.12"
+dependencies = ["fc-core", "fc-server"]
+
+[tool.uv.workspace]
+members = ["core", "server"]
+
+[tool.uv.sources]
+fc-core = { workspace = true }
+fc-server = { workspace = true }
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

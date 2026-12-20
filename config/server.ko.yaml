@@ -1,0 +1,13 @@
+# 실행 설정 (한국어 인스턴스)
+# PC마다 다른 값이나 비밀값은 config/server.ko.local.yaml 에 적는다 (git 제외).
+language: ko
+character_timezone: Asia/Seoul
+default_user_timezone: Asia/Seoul
+data_dir: ./data
+
+chat_llm:
+  base_url: http://127.0.0.1:8080
+  timeout_seconds: 120
+
+embed_llm:
+  base_url: http://127.0.0.1:8081

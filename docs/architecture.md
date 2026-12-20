@@ -190,7 +190,7 @@ GPU는 하나이고, 대화 모델 하나가 여러 종류의 일을 맡는다.
 fantasy-connect/
 ├── docs/                  설계 문서
 │   └── characters/        캐릭터 기획서
-├── core/                  공유 엔진 (웹 프레임워크 의존 없음)
+├── core/src/fc_core/      공유 엔진 (웹 프레임워크 의존 없음)
 │   ├── character/         정의서 로드, 언어 섹션 선택
 │   ├── prompt/            프롬프트 조립
 │   ├── session/           세션, 마력 게이지, 재접속 인사
@@ -199,7 +199,7 @@ fantasy-connect/
 │   ├── llm/               대화 모델, 임베딩 클라이언트, GPU 작업 대기열
 │   ├── output/            출력 파서, 말풍선 분할기 (언어별)
 │   └── db/                스키마, 접근 코드
-├── server/                FastAPI
+├── server/src/fc_server/  FastAPI
 │   ├── api/               엔드포인트, SSE 변환
 │   └── auth/              공용 코드, 닉네임/PIN, 로그인 쿠키, 동의 기록
 ├── frontend/              Svelte 앱

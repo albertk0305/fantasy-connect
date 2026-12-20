@@ -1,0 +1,7 @@
+{
+  "app.title": "Fantasy Connect",
+  "status.checking": "연결을 확인하는 중…",
+  "status.ok": "마법 연결이 준비되었어요.",
+  "status.llmDown": "마력이 흐트러져서 연결이 잘 안 돼요.",
+  "status.serverDown": "연결할 수 없어요. 잠시 후 다시 시도해 주세요."
+}

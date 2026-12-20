@@ -84,6 +84,7 @@ lang:
         too_early: ""
         invite: ""
         declined: ""
+        as_lover: ""          # 이미 연인인데 또 고백받았을 때
       secrets:
         # <secret id>: { content: "", reveal: "" }
 

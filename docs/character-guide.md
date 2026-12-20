@@ -122,6 +122,7 @@ llama-server는 프롬프트 앞부분이 직전 요청과 같으면 그 부분�
 | `confession.too_early` | 조건 미달 고백 | 캐릭터답게 넘기거나 거절하는 방식 |
 | `confession.invite` | 연인 조건 충족 후 | 마음을 은근히 내비치는 방식, 직접 고백하는 장면 |
 | `confession.declined` | 고백이 거절됐을 때 | 반응 |
+| `confession.as_lover` | 이미 연인인데 또 고백받았을 때 | 반응 |
 | `secrets` | 해제된 것만 | 떡밥. 해제 문턱(코드), 내용, 드러내는 방식 |
 
 ### 4.7 `scenes` — 장면

@@ -1,4 +1,4 @@
-# 대화 모델 llama-server 실행 (GPU, 슬롯 1개, 127.0.0.1 전용)
+﻿# 대화 모델 llama-server 실행 (GPU, 슬롯 1개, 127.0.0.1 전용)
 # 사용 예:
 #   .\scripts\start-llama.ps1 -Model D:\Models\model-Q4_K_M.gguf
 #   .\scripts\start-llama.ps1 -Model D:\Models\model.gguf -Ctx 12288 -CacheType q8_0

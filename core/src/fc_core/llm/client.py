@@ -62,6 +62,8 @@ class LlmClient:
             "max_tokens": max_tokens,
             "temperature": temperature,
             "cache_prompt": True,
+            # 추론 모드를 지원하는 모델(Qwen 계열 등)에서 thinking을 끈다
+            "chat_template_kwargs": {"enable_thinking": False},
         }
         if extra:
             payload.update(extra)

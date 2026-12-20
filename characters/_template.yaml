@@ -37,7 +37,7 @@ personality:
 knowledge:
   proper_nouns:               # 5~8개 이내
     - { name: "", desc: "" }
-  unknown_defaults:           # 아직 풀리지 않은 떡밥의 기본 답
+  unknown_defaults:           # 모르는 것으로 정해둔 주제와 기본 답
     - ""
 
 # ── relationship (언어 무관 부분) [코드] ──────
@@ -46,8 +46,6 @@ relationship:
     - { id: stage1, min: 0 }
     - { id: stage2, min: 0 }
     - { id: stage3, min: 0 }
-  secrets:                    # 해제 문턱만. 내용은 lang.ko.relationship.secrets에
-    - { id: "", unlock: 0 }
 
 # ── 언어별 [lang.<언어>] ──────────────────────
 lang:
@@ -85,8 +83,6 @@ lang:
         invite: ""
         declined: ""
         as_lover: ""          # 이미 연인인데 또 고백받았을 때
-      secrets:
-        # <secret id>: { content: "", reveal: "" }
 
     # 장면
     scenes:

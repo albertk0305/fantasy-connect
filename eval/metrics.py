@@ -34,11 +34,11 @@ FOREIGN_PATTERNS = {
 ACTION_PATTERN = r"\*[^*\n]+\*"
 
 
-def example_lines(definition: dict[str, Any], lang: str = "ko") -> set[str]:
-    """정의서 예시 대화의 캐릭터 대사들 (태그 뗀 본문)."""
+def example_lines(definition: dict[str, Any], stage: str, lang: str = "ko") -> set[str]:
+    """그 단계 프롬프트에 들어간 예시 대화의 캐릭터 대사들 (태그 뗀 본문)."""
     stages = (((definition.get("lang") or {}).get(lang) or {}).get("relationship") or {}).get("stages") or {}
     lines: set[str] = set()
-    for st in stages.values():
+    for st in [stages.get(stage)]:
         for ex in (st or {}).get("examples") or []:
             for b in parse_bubbles(ex):
                 if b.emotion and len(b.text) >= 8:
@@ -47,7 +47,7 @@ def example_lines(definition: dict[str, Any], lang: str = "ko") -> set[str]:
 
 
 def _norm(s: str) -> str:
-    return re.sub(r"[\s.,!?…~]", "", s)
+    return re.sub(r"[\s.,!?…~'\"“”‘’「」『』]", "", s)
 
 
 def measure(

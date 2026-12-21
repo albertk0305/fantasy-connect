@@ -147,8 +147,11 @@ def test_runner_inner_variant_and_long(tmp_path):
 
 def test_example_copy_detected():
     data = _char("tia")
-    examples = metrics.example_lines(data)
-    copied = metrics.measure("[happy] 쉿, 스승님 아직 안 오셨어. 오늘도 우리끼리 비밀이야!", {"happy"}, [], examples)
+    examples = metrics.example_lines(data, "stage1")
+    copied = metrics.measure('[happy] "쉿, 스승님 아직 안 오셨어. 오늘도 우리끼리 비밀이야!"', {"happy"}, [], examples)
     assert any("예시 베끼기" in i for i in copied["issues"])
+    # 다른 단계의 예시는 그 실행의 프롬프트에 없으므로 세지 않는다
+    other = metrics.measure("[happy] 쉿, 스승님 아직 안 오셨어. 오늘도 우리끼리 비밀이야!", {"happy"}, [], metrics.example_lines(data, "stage3"))
+    assert not other["issues"]
     fresh = metrics.measure("[happy] 오늘은 벽에 구멍을 냈어", {"happy"}, [], examples)
     assert not fresh["issues"]

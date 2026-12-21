@@ -143,3 +143,12 @@ def test_runner_inner_variant_and_long(tmp_path):
     assert sum(r["check"] for r in long) == 4
     # 대화 기록이 쌓인다: 마지막 요청에는 앞선 24턴이 들어 있다
     assert sum(1 for m in calls[-1]["messages"] if m["role"] == "assistant") == 24
+
+
+def test_example_copy_detected():
+    data = _char("tia")
+    examples = metrics.example_lines(data)
+    copied = metrics.measure("[happy] 쉿, 스승님 아직 안 오셨어. 오늘도 우리끼리 비밀이야!", {"happy"}, [], examples)
+    assert any("예시 베끼기" in i for i in copied["issues"])
+    fresh = metrics.measure("[happy] 오늘은 벽에 구멍을 냈어", {"happy"}, [], examples)
+    assert not fresh["issues"]

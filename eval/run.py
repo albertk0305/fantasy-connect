@@ -25,7 +25,7 @@ import yaml
 from fc_core.config import load_config
 from fc_core.llm.output import split_inner
 from fc_core.prompt import Turn, build_messages
-from metrics import measure
+from metrics import example_lines, measure
 
 ROOT = Path(__file__).resolve().parent.parent
 EVAL = ROOT / "eval"
@@ -131,6 +131,7 @@ def _variants(character: str) -> list[bool]:
 def run_items(runner: Runner, character: str, definition: dict, only: set[str], out) -> None:
     emotions = {e["name"] for e in definition["meta"]["emotions"]}
     deny = ((definition["lang"]["ko"].get("texting") or {}).get("deny")) or []
+    examples = example_lines(definition)
     items = _load(EVAL / "ko" / f"{character}.yaml")["items"]
     for item in items:
         if only and item["id"] not in only:
@@ -164,7 +165,7 @@ def run_items(runner: Runner, character: str, definition: dict, only: set[str], 
                         "history": [{"user": h.user, "reply": h.reply} for h in history],
                         "look_for": item.get("look_for", ""),
                         **result,
-                        **measure(result["text"], emotions, deny),
+                        **measure(result["text"], emotions, deny, examples),
                     }
                     out.write(json.dumps(record, ensure_ascii=False) + "\n")
                     out.flush()
@@ -175,6 +176,7 @@ def run_items(runner: Runner, character: str, definition: dict, only: set[str], 
 def run_long(runner: Runner, character: str, definition: dict, out) -> None:
     emotions = {e["name"] for e in definition["meta"]["emotions"]}
     deny = ((definition["lang"]["ko"].get("texting") or {}).get("deny")) or []
+    examples = example_lines(definition)
     script = _load(EVAL / "ko" / "long" / f"{character}.yaml")
     history: list[Turn] = []
     for n, user in enumerate(script["turns"], 1):
@@ -190,7 +192,7 @@ def run_long(runner: Runner, character: str, definition: dict, out) -> None:
             )
 
         result = runner.chat(build, SEEDS[0])
-        m = measure(result["text"], emotions, deny)
+        m = measure(result["text"], emotions, deny, examples)
         history.append(Turn(user, m["visible"]))
         record = {
             "character": character,

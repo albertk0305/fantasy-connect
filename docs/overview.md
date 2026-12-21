@@ -104,6 +104,8 @@
 | [relationship.md](relationship.md) | 관계 시스템 |
 | [safety.md](safety.md) | 안전 원칙 |
 | [architecture.md](architecture.md) | 시스템 구조 |
+| [llm.md](llm.md) | 모델과 프롬프트 |
+| [eval.md](eval.md) | 모델 비교와 회귀 테스트 |
 | [roadmap.md](roadmap.md) | 진행 순서 |
 | [decisions.md](decisions.md) | 결정 기록 |
 

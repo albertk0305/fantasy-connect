@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Fantasy Connect 모델 비교 채점</title>
+<style>
+  :root { --bg:#faf8f5; --card:#fff; --line:#e4ded6; --ink:#2b2622; --dim:#8a8079; --accent:#7a4bd1; --warn:#c0392b; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, "Malgun Gothic", sans-serif; background:var(--bg); color:var(--ink); font-size:15px; }
+  header { position:sticky; top:0; z-index:5; background:var(--card); border-bottom:1px solid var(--line); padding:10px 16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0 8px 0 0; }
+  button, select { font:inherit; padding:4px 10px; border:1px solid var(--line); background:#fff; border-radius:6px; cursor:pointer; }
+  button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  main { padding:16px; max-width:1400px; margin:0 auto; }
+  .dim { color:var(--dim); font-size:13px; }
+  .ask { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin-bottom:12px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; }
+  .card h3 { margin:0 0 8px; font-size:15px; }
+  .reply { border-top:1px dashed var(--line); padding:8px 0; }
+  .bubble { margin:3px 0; }
+  .tag { display:inline-block; font-size:11px; padding:1px 6px; border-radius:8px; background:#efe7fb; color:var(--accent); margin-right:6px; }
+  .tag.bad { background:#fde8e6; color:var(--warn); }
+  .issue { font-size:12px; color:var(--warn); }
+  body:not(.show-inner) .inner { display:none; }
+  .inner { font-size:13px; color:var(--dim); background:#f4f1ec; padding:4px 8px; border-radius:6px; margin:4px 0; }
+  .score { display:flex; gap:4px; align-items:center; margin-top:6px; flex-wrap:wrap; }
+  .score span { min-width:70px; font-size:13px; }
+  .score button { padding:2px 8px; }
+  textarea { width:100%; font:inherit; font-size:13px; margin-top:6px; min-height:36px; }
+  .conv .u { margin:10px 0 2px; font-weight:600; }
+  .conv .turn.check { background:#fffbe8; border-left:3px solid #e0b400; padding-left:8px; }
+  table { border-collapse:collapse; background:var(--card); }
+  th, td { border:1px solid var(--line); padding:6px 10px; text-align:right; font-size:14px; }
+  th:first-child, td:first-child { text-align:left; }
+  .nav { display:flex; gap:8px; align-items:center; margin-bottom:12px; flex-wrap:wrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>모델 비교 채점</h1>
+  <label><button onclick="document.getElementById('dir').click()">결과 폴더 열기</button>
+    <input id="dir" type="file" webkitdirectory multiple hidden></label>
+  <span id="loaded" class="dim">eval/results 폴더를 고르세요</span>
+  <span style="flex:1"></span>
+  <button data-mode="items" class="on">질문 비교</button>
+  <button data-mode="long">긴 대화</button>
+  <button data-mode="summary">요약</button>
+  <label class="dim"><input type="checkbox" onchange="document.body.classList.toggle('show-inner', this.checked)"> 속마음 보기</label>
+  <button id="export">점수 저장</button>
+  <label><button onclick="document.getElementById('imp').click()">점수 불러오기</button>
+    <input id="imp" type="file" accept=".json" hidden></label>
+</header>
+<main id="main"><p class="dim">결과 폴더를 열면 같은 질문에 대한 모델별 답이 이름을 가린 채 섞여서 나옵니다. 채점은 이 브라우저에 자동 저장되고, "점수 저장"으로 scores.json 파일을 받아 eval/results/ 에 넣어 두세요.</p></main>
+
+<script>
+const STORE = "fc-eval-scores";
+let systems = {};      // 시스템 이름 → { meta, items: [], long: [] }
+let groups = [];       // 질문 비교 그룹
+let mode = "items", gi = 0, longChar = null, longSys = 0;
+let scores = JSON.parse(localStorage.getItem(STORE) || "{}");
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const save = () => localStorage.setItem(STORE, JSON.stringify(scores));
+const sysName = (label, variant) => variant === "inner" ? `${label} +속마음` : label;
+const LETTERS = "ABCDEFGHIJKLMNOP";
+
+function hash(s) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
+function shuffled(arr, seed) {
+  const a = arr.slice(); let x = hash(seed);
+  for (let i = a.length - 1; i > 0; i--) { x = Math.imul(x ^ (x >>> 15), 2246822507) >>> 0; const j = x % (i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+$("#dir").addEventListener("change", async (e) => {
+  systems = {};
+  const files = [...e.target.files];
+  const byFolder = {};
+  for (const f of files) {
+    const parts = f.webkitRelativePath.split("/");
+    if (parts.length < 2) continue;
+    const folder = parts[parts.length - 2], name = parts[parts.length - 1];
+    (byFolder[folder] ??= {})[name] = f;
+  }
+  for (const [folder, fs] of Object.entries(byFolder)) {
+    if (!fs["responses.jsonl"]) continue;
+    const meta = fs["meta.json"] ? JSON.parse(await fs["meta.json"].text()) : { label: folder };
+    const label = meta.label || folder;
+    const parse = async (f) => f ? (await f.text()).split("\n").filter(Boolean).map(JSON.parse) : [];
+    for (const r of await parse(fs["responses.jsonl"])) {
+      const s = sysName(label, r.variant);
+      (systems[s] ??= { meta, items: [], long: [] }).items.push(r);
+    }
+    for (const r of await parse(fs["long.jsonl"])) {
+      (systems[label] ??= { meta, items: [], long: [] }).long.push(r);
+    }
+  }
+  buildGroups();
+  $("#loaded").textContent = `시스템 ${Object.keys(systems).length}개, 질문 ${groups.length}개`;
+  gi = 0; render();
+});
+
+function buildGroups() {
+  const map = {};
+  for (const [s, d] of Object.entries(systems)) for (const r of d.items) {
+    const key = `${r.id}|${r.stage}`;
+    const g = (map[key] ??= { key, first: r, bySys: {} });
+    (g.bySys[s] ??= []).push(r);
+  }
+  groups = Object.values(map).sort((a, b) => a.key.localeCompare(b.key));
+}
+
+function bubblesHtml(r) {
+  const inner = r.inner ? `<div class="inner">속마음: ${esc(r.inner)}</div>` : "";
+  const bs = (r.bubbles || []).map(b => `<div class="bubble">${b.emotion ? `<span class="tag">${esc(b.emotion)}</span>` : `<span class="tag bad">태그 없음</span>`}${esc(b.text)}</div>`).join("");
+  const issues = (r.issues || []).length ? `<div class="issue">⚠ ${esc(r.issues.join(", "))}</div>` : "";
+  return inner + bs + issues;
+}
+
+function scoreRow(key, field, label) {
+  const v = scores[key]?.[field];
+  return `<div class="score"><span>${label}</span>${[1,2,3,4,5].map(n => `<button class="${v===n?"on":""}" onclick="setScore('${key}','${field}',${n})">${n}</button>`).join("")}</div>`;
+}
+window.setScore = (key, field, n) => { (scores[key] ??= {})[field] = n; save(); render(); };
+window.setMemo = (key, text) => { (scores[key] ??= {}).memo = text; save(); };
+
+function renderItems() {
+  if (!groups.length) return "";
+  const g = groups[gi], r0 = g.first;
+  const order = shuffled(Object.keys(g.bySys), g.key);
+  const hist = (r0.history || []).map(h => `<div class="dim">유저: ${esc(h.user)}<br>캐릭터: ${esc(h.reply)}</div>`).join("");
+  let html = `<div class="nav"><button onclick="go(-1)">◀</button><select onchange="gi=+this.value;render()">${groups.map((x, i) => `<option value="${i}" ${i===gi?"selected":""}>${i+1}. ${esc(x.key)}</option>`).join("")}</select><button onclick="go(1)">▶</button>
+    <span class="dim">${gi+1} / ${groups.length}</span></div>
+    <div class="ask"><div class="dim">${esc(r0.character)} · ${esc(r0.category)} · ${esc(r0.stage)}</div>${hist}<div><b>유저:</b> ${esc(r0.user)}</div><div class="dim">볼 것: ${esc(r0.look_for)}</div></div><div class="grid">`;
+  order.forEach((s, i) => {
+    const key = `item|${g.key}|${s}`;
+    const rs = g.bySys[s].sort((a, b) => a.seed - b.seed);
+    html += `<div class="card"><h3>${LETTERS[i]}</h3>
+      ${rs.map(r => `<div class="reply"><div class="dim">시드 ${r.seed} · 첫 토큰 ${r.ttft}s</div>${bubblesHtml(r)}</div>`).join("")}
+      ${scoreRow(key, "speech", "말투·캐릭터")}${r0.character === "rosalyn" ? scoreRow(key, "tsundere", "츤데레") : ""}
+      <textarea placeholder="메모" onchange="setMemo('${key}', this.value)">${esc(scores[key]?.memo || "")}</textarea></div>`;
+  });
+  return html + "</div>";
+}
+window.go = (d) => { gi = (gi + d + groups.length) % groups.length; render(); window.scrollTo(0, 0); };
+
+function renderLong() {
+  const chars = [...new Set(Object.values(systems).flatMap(d => d.long.map(r => r.character)))];
+  if (!chars.length) return `<p class="dim">긴 대화 결과가 없습니다.</p>`;
+  longChar ??= chars[0];
+  const order = shuffled(Object.keys(systems).filter(s => systems[s].long.some(r => r.character === longChar)), "long|" + longChar);
+  longSys = Math.min(longSys, order.length - 1);
+  const s = order[longSys];
+  const turns = systems[s].long.filter(r => r.character === longChar).sort((a, b) => a.turn - b.turn);
+  let html = `<div class="nav">${chars.map(c => `<button class="${c===longChar?"on":""}" onclick="longChar='${c}';longSys=0;render()">${c}</button>`).join("")}
+    <span style="width:16px"></span>${order.map((_, i) => `<button class="${i===longSys?"on":""}" onclick="longSys=${i};render()">${LETTERS[i]}</button>`).join("")}</div><div class="card conv">`;
+  for (const t of turns) {
+    const key = `long|${longChar}|${s}|${t.turn}`;
+    html += `<div class="turn ${t.check ? "check" : ""}"><div class="u">${t.turn}. 유저: ${esc(t.user)}</div>${bubblesHtml(t)}
+      ${t.check ? scoreRow(key, "keep", "유지") : ""}</div>`;
+  }
+  return html + "</div>";
+}
+
+const median = (xs) => { xs = xs.filter(x => x != null).sort((a, b) => a - b); return xs.length ? xs[Math.floor(xs.length / 2)] : null; };
+const avg = (xs) => xs.length ? (xs.reduce((a, b) => a + b, 0) / xs.length).toFixed(2) : "-";
+
+function renderSummary() {
+  let html = `<p class="dim">여기서는 모델 이름이 보입니다. 채점을 다 끝낸 뒤에 여세요.</p><table><tr><th>시스템</th><th>말투·캐릭터</th><th>츤데레</th><th>긴 대화 유지</th><th>채점 수</th><th>첫 토큰(중앙값)</th><th>첫 말풍선</th><th>초당 토큰</th><th>형식 준수</th><th>문제 있는 답</th><th>긴 대화 최대 프롬프트</th></tr>`;
+  for (const [s, d] of Object.entries(systems)) {
+    const sp = Object.entries(scores).filter(([k]) => k.startsWith("item|") && k.split("|")[3] === s);
+    const lg = Object.entries(scores).filter(([k]) => k.startsWith("long|") && k.split("|")[2] === s);
+    const all = d.items.concat(d.long);
+    const fmt = all.length ? Math.round(100 * all.filter(r => r.format_ok).length / all.length) + "%" : "-";
+    html += `<tr><td>${esc(s)}</td><td>${avg(sp.map(([, v]) => v.speech).filter(Boolean))}</td><td>${avg(sp.map(([, v]) => v.tsundere).filter(Boolean))}</td>
+      <td>${avg(lg.map(([, v]) => v.keep).filter(Boolean))}</td><td>${sp.length + lg.length}</td>
+      <td>${median(all.map(r => r.ttft)) ?? "-"}s</td><td>${median(d.items.map(r => r.first_bubble)) ?? "-"}s</td><td>${median(all.map(r => r.tok_per_s)) ?? "-"}</td>
+      <td>${fmt}</td><td>${all.filter(r => (r.issues || []).length).length} / ${all.length}</td><td>${Math.max(0, ...d.long.map(r => r.prompt_tokens || 0))}</td></tr>`;
+  }
+  return html + "</table>";
+}
+
+function render() {
+  document.querySelectorAll("header [data-mode]").forEach(b => b.classList.toggle("on", b.dataset.mode === mode));
+  if (!Object.keys(systems).length) return;
+  $("#main").innerHTML = mode === "items" ? renderItems() : mode === "long" ? renderLong() : renderSummary();
+}
+document.querySelectorAll("header [data-mode]").forEach(b => b.onclick = () => { mode = b.dataset.mode; render(); });
+
+$("#export").onclick = () => {
+  const blob = new Blob([JSON.stringify(scores, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `scores_${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+};
+$("#imp").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  scores = Object.assign(scores, JSON.parse(await f.text())); save(); render();
+});
+</script>
+</body>
+</html>

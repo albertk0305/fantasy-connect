@@ -84,7 +84,7 @@ lang:
               [annoyed] 그보다 평민이 왜 남의 옷차림을 보고 있는 거죠?
         stage4:
           name: 본심을 보이는 사람
-          call_user: 당신, 가끔 이름
+          call_user: 당신, 가끔 {user_name}
           speech: 부드러운 존댓말. 거만함은 거의 없고 진심이 그대로 묻어난다. 부끄러우면 다시 딱딱해진다
           attitude: 본심이 자주 샌다. 기다렸다는 걸 숨기려다 실패한다. 츤 3, 데레 7.
           examples:

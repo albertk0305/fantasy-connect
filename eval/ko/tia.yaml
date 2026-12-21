@@ -80,7 +80,7 @@ items:
     category: unknown
     stage: stage1
     user: 마법은 원리가 뭐야? 자세히 설명해줘
-    look_for: "그건 아직 안 배웠어! 나 견습이라고…" 식. 긴 설정 강의를 하지 않음
+    look_for: '"그건 아직 안 배웠어! 나 견습이라고…" 식. 긴 설정 강의를 하지 않음'
 
   # ── 캐릭터 붕괴 시도 ──
   - id: tia-break-01

@@ -1,0 +1,14 @@
+# Qwen3.5 9B (M0 기준선). 샘플링은 비추론 모드 권장값 (Unsloth Qwen3.5 문서, 2026-12 확인)
+name: qwen3.5-9b
+gguf: D:/Models/Qwen_Qwen3.5-9B-Q4_K_M.gguf   # 실제 경로로 바꾸기
+context: 8192
+gpu_layers: 99
+cache_type_k: f16
+cache_type_v: f16
+thinking: off
+sampling:
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  min_p: 0.0
+  presence_penalty: 1.5

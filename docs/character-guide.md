@@ -180,4 +180,6 @@ llama-server는 프롬프트 앞부분이 직전 요청과 같으면 그 부분�
 - 예시 대화와 장면의 감정 태그가 `emotions` 목록 안에 있는지
 - 필수 항목이 비어 있지 않은지
 
+실행: `uv run python scripts/check_characters.py` (특정 캐릭터만: 뒤에 id, 구조만: `--no-tokens`). llama-server가 없으면 토큰 검사는 건너뛴다. 프롬프트 조립기가 생기기 전까지 토큰은 섹션을 YAML 텍스트로 덤프해 잰 근사치이고, [조건부]는 가장 큰 단계 하나로 잰다. M4 전에 쓸 항목(장면, 일정, 서운함, 연인, 고백, 빈 단계)은 경고만 낸다.
+
 빈 정의서 템플릿: [`characters/_template.yaml`](../characters/_template.yaml)

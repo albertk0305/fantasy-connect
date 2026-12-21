@@ -72,6 +72,9 @@ uv run python scripts/bench_llm.py
 
 # M0 완료 기준: server → core → llama-server 왕복 (llama-server와 server가 떠 있어야 함)
 uv run python scripts/check_roundtrip.py
+
+# 캐릭터 정의서 검사 (llama-server가 떠 있으면 토큰 수도 잰다)
+uv run python scripts/check_characters.py
 ```
 
 ### VRAM 측정 방법

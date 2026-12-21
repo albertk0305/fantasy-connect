@@ -85,7 +85,7 @@
 |---|---|
 | neutral | 기본 얼굴 |
 | happy | 활짝 웃음 |
-| excited | 눈 반짝, 들뜸 |
+| smug | 턱을 들고 의기양양 (칭찬받았을 때) |
 | curious | 고개 갸웃, 동그란 눈 |
 | surprised | 눈 크게, 입 벌림 |
 | flustered | 허둥지둥, 땀 한 방울 |

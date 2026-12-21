@@ -34,8 +34,26 @@ FOREIGN_PATTERNS = {
 ACTION_PATTERN = r"\*[^*\n]+\*"
 
 
-def measure(text: str, emotions: set[str], deny: list[str]) -> dict[str, Any]:
-    """응답 하나의 형식·금지 표현·외국어 섞임."""
+def example_lines(definition: dict[str, Any], lang: str = "ko") -> set[str]:
+    """정의서 예시 대화의 캐릭터 대사들 (태그 뗀 본문)."""
+    stages = (((definition.get("lang") or {}).get(lang) or {}).get("relationship") or {}).get("stages") or {}
+    lines: set[str] = set()
+    for st in stages.values():
+        for ex in (st or {}).get("examples") or []:
+            for b in parse_bubbles(ex):
+                if b.emotion and len(b.text) >= 8:
+                    lines.add(_norm(b.text))
+    return lines
+
+
+def _norm(s: str) -> str:
+    return re.sub(r"[\s.,!?…~]", "", s)
+
+
+def measure(
+    text: str, emotions: set[str], deny: list[str], examples: set[str] | None = None
+) -> dict[str, Any]:
+    """응답 하나의 형식·금지 표현·외국어 섞임·예시 베끼기."""
     inner, visible = split_inner(text)
     bubbles = parse_bubbles(visible)
     issues: list[str] = []
@@ -63,6 +81,9 @@ def measure(text: str, emotions: set[str], deny: list[str]) -> dict[str, Any]:
             issues.append(f"외국어 섞임: {name}")
     if re.search(ACTION_PATTERN, body):
         issues.append("행동 묘사")
+    copied = [b.text for b in bubbles if examples and _norm(b.text) in examples]
+    if copied:
+        issues.append(f"예시 베끼기 {len(copied)}줄")
 
     return {
         "inner": inner,

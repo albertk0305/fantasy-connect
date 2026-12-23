@@ -1,0 +1,23 @@
+{
+  "label": "qwen3.5-9b-q4km",
+  "started": "2026-12-21T16:38:51",
+  "finished": "2026-12-21T16:42:35",
+  "model_path": "D:\\Models\\Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+  "build": "b13538-eb5ae1050",
+  "n_ctx": 8192,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5
+  },
+  "max_tokens": 300,
+  "seeds": [
+    1,
+    2
+  ],
+  "anchor_mode": "user",
+  "prompt_version": "ec8f5247c3cd",
+  "user_name": "하루"
+}

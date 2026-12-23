@@ -1,0 +1,21 @@
+{
+  "label": "gemma4-e4b-q6k",
+  "started": "2026-12-21T17:01:14",
+  "finished": "2026-12-21T17:03:29",
+  "model_path": "D:\\Models\\gemma-4-e4b-it-Q6_K.gguf",
+  "build": "b13538-eb5ae1050",
+  "n_ctx": 8192,
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64
+  },
+  "max_tokens": 300,
+  "seeds": [
+    1,
+    2
+  ],
+  "anchor_mode": "system",
+  "prompt_version": "ec8f5247c3cd",
+  "user_name": "하루"
+}

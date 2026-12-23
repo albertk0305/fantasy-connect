@@ -1,0 +1,21 @@
+{
+  "label": "nemotron3.5-bolt-e4b",
+  "started": "2026-12-21T17:05:33",
+  "finished": "2026-12-21T17:07:18",
+  "model_path": "D:\\Models\\NVIDIA-Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf",
+  "build": "b13538-eb5ae1050",
+  "n_ctx": 8192,
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64
+  },
+  "max_tokens": 300,
+  "seeds": [
+    1,
+    2
+  ],
+  "anchor_mode": "system",
+  "prompt_version": "ec8f5247c3cd",
+  "user_name": "하루"
+}

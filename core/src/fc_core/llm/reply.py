@@ -147,21 +147,29 @@ def parse_reply(text: str, emotions: list[str] | set[str]) -> Reply:
             reply.retry = True
 
     ev = data.get("eval")
-    if isinstance(ev, dict) and ev.get("category") in CATEGORIES:
+    if (
+        isinstance(ev, dict)
+        and ev.get("category") in CATEGORIES
+        and all(isinstance(ev.get(k), bool) for k in ("repetitive", "apology"))
+    ):
         reply.category = ev["category"]
-        reply.repetitive = bool(ev.get("repetitive"))
-        reply.apology = bool(ev.get("apology"))
+        reply.repetitive = ev["repetitive"]
+        reply.apology = ev["apology"]
     else:
         reply.problems.append("평가 칸 없음")
         reply.retry = True
 
     fl = data.get("flags")
-    if isinstance(fl, dict):
-        reply.confession = bool(fl.get("confession"))
-        cr = fl.get("confession_reply")
+    if (
+        isinstance(fl, dict)
+        and all(isinstance(fl.get(k), bool) for k in ("confession", "goodbye", "crisis"))
+        and fl.get("confession_reply") in CONFESSION_REPLIES
+    ):
+        reply.confession = fl["confession"]
+        cr = fl["confession_reply"]
         reply.confession_reply = cr if cr in ("accept", "decline") else None
-        reply.goodbye = bool(fl.get("goodbye"))
-        reply.crisis = bool(fl.get("crisis"))
+        reply.goodbye = fl["goodbye"]
+        reply.crisis = fl["crisis"]
     else:
         reply.problems.append("표시 칸 없음")
         reply.retry = True

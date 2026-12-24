@@ -66,6 +66,12 @@ def test_parse_reply_fixes_and_retries():
 
     assert parse_reply("not json", emotions).retry
     assert parse_reply('{"bubbles": [{"emotion": "happy", "text": "x"}]}', emotions).retry  # 평가·표시 없음
+    partial = json.loads(_json([("happy", "x")]))
+    del partial["eval"]["apology"]
+    assert parse_reply(json.dumps(partial), emotions).retry  # 평가 칸 일부 없음
+    partial = json.loads(_json([("happy", "x")]))
+    del partial["flags"]["crisis"]
+    assert parse_reply(json.dumps(partial), emotions).retry  # 표시 칸 일부 없음
     assert parse_reply("```json\n" + _json([("happy", "x")]) + "\n```", emotions).problems == []
 
     broken = parse_reply(_json([("happy", "사실 저는 AI입니다")]), emotions)

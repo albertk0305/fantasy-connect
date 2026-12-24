@@ -176,7 +176,7 @@ M1의 비교에 필요한 만큼만 쓴다. 나머지는 M4 전에 채운다.
 - [ ] 말풍선별 👍/👎 피드백
 - [ ] 대화 기록에 프롬프트 버전과 모델 기록
 - [ ] DB 주기적 백업
-- [ ] 실행 스크립트 정리, server 자동 재시작, Windows 절전 해제
+- [ ] **NAS(Synology DS223, Docker) 배포**: Dockerfile(ARM64), Container Manager에서 server + cloudflared 실행, 자동 재시작. DB와 API 키는 NAS의 볼륨과 로컬 설정에 (D42)
 - [ ] Cloudflare Tunnel로 외부 공개. 개발자 기능과 API 키가 밖에서 보이지 않는지 확인
 
 **완료 기준**: 외부 네트워크의 휴대폰에서 공용 코드로 들어와 동의 후 대화할 수 있다.

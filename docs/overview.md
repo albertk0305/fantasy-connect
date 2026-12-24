@@ -80,7 +80,7 @@
 |---|---|
 | 캐릭터가 먼저 메시지 보내기, 푸시 알림 | 유저가 찾아오는 경험에 집중. 접속 시 첫 인사는 허용 |
 | 성적인 내용 | 연인 관계에서도 캐릭터답게 거절. 세부 기준은 [safety.md](safety.md) |
-| 유저 PC에서 서버나 모델 실행 | 개발자 PC를 서버로 쓰고, 유저는 브라우저로만 접속 |
+| 유저 기기에서 서버나 모델 실행 | 개발자의 서버(개발 중 PC, 지인 테스트 때 NAS)로 서비스하고, 유저는 브라우저로만 접속 |
 
 ### 6.3 나중에 할 것
 
@@ -96,7 +96,7 @@
 
 ## 7. 기술 요약
 
-개발자 PC(Windows)에서 Python 서버와 Svelte 웹 프론트를 돌리고, 캐릭터 대사는 Gemini API(Gemini 3.5 Flash-Lite)로 만든다. 개발은 무료 등급, 지인 테스트는 유료 등급으로 한다. 자세한 구조는 [architecture.md](architecture.md) 참고.
+Python 서버와 Svelte 웹 프론트를 개발 중에는 개발자 PC(Windows)에서, 지인 테스트 때는 NAS(Synology DS223, Docker)에서 돌리고, 캐릭터 대사는 Gemini API(Gemini 3.5 Flash-Lite)로 만든다. 개발은 무료 등급, 지인 테스트는 유료 등급으로 한다. 자세한 구조는 [architecture.md](architecture.md) 참고.
 
 ## 8. 문서
 

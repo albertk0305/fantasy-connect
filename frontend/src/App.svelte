@@ -9,7 +9,7 @@
     try {
       const res = await fetch('/api/health')
       const body = await res.json()
-      status = body.llm === 'ok' ? 'ok' : 'llmDown'
+      status = body.llm === 'configured' ? 'ok' : 'llmDown'
     } catch {
       status = 'serverDown'
     }

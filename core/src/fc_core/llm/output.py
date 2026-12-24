@@ -1,11 +1,14 @@
-"""모델 출력 해석: 숨긴 속마음 줄과 감정 태그 말풍선 (llm.md 4~5절)."""
+"""말풍선 표현과 "[감정] 대사" 줄 해석.
+
+정의서의 예시 대화와 대화 기록은 사람이 읽기 쉬운 "[감정] 대사" 줄로 둔다.
+모델 응답은 JSON이다 (reply.py).
+"""
 
 from __future__ import annotations
 
 import re
 from dataclasses import dataclass
 
-INNER_RE = re.compile(r"^\s*\(속마음\s*:\s*(.*?)\)\s*$")
 BUBBLE_RE = re.compile(r"^\s*\[([^\]]+)\]\s*(.*)$")
 
 
@@ -13,16 +16,6 @@ BUBBLE_RE = re.compile(r"^\s*\[([^\]]+)\]\s*(.*)$")
 class Bubble:
     emotion: str | None  # 태그가 없으면 None
     text: str
-
-
-def split_inner(text: str) -> tuple[str | None, str]:
-    """첫 줄이 (속마음: …)이면 떼어 낸다. (속마음, 나머지)를 돌려준다."""
-    lines = text.lstrip("\n").split("\n", 1)
-    m = INNER_RE.match(lines[0])
-    if not m:
-        return None, text.strip()
-    rest = lines[1] if len(lines) > 1 else ""
-    return m.group(1).strip(), rest.strip()
 
 
 def parse_bubbles(text: str) -> list[Bubble]:

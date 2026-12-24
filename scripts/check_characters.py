@@ -2,9 +2,9 @@
 
   uv run python scripts/check_characters.py              # characters/*.yaml 전부
   uv run python scripts/check_characters.py tia          # 하나만
-  uv run python scripts/check_characters.py --no-tokens  # llama-server 없이 구조만
+  uv run python scripts/check_characters.py --no-tokens  # API 없이 구조만
 
-llama-server가 떠 있으면 실제 토크나이저로 토큰 수도 잰다.
+Gemini API 키가 있으면 실제 토큰 세기 API로 토큰 수도 잰다.
 오류가 하나라도 있으면 종료 코드 1.
 """
 
@@ -19,7 +19,7 @@ import yaml
 
 from fc_core.characters import check_structure, check_tokens
 from fc_core.config import load_config
-from fc_core.llm import LlmClient
+from fc_core.llm import LlmUnavailable, make_adapter
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -41,11 +41,10 @@ async def main() -> int:
     config = load_config(args.config)
     client = None
     if not args.no_tokens:
-        client = LlmClient(config.chat_llm)
-        if not await client.health():
-            print(f"llama-server({config.chat_llm.base_url})에 연결할 수 없어 토큰 검사는 건너뜁니다.\n")
-            await client.aclose()
-            client = None
+        try:
+            client = make_adapter(config.chat_llm)
+        except LlmUnavailable as e:
+            print(f"{e}\n→ 토큰 검사는 건너뜁니다.\n")
 
     failed = False
     for path in _files(args.ids):
@@ -58,7 +57,10 @@ async def main() -> int:
             continue
         report = check_structure(data, config.language)
         if client:
-            await check_tokens(data, client.tokenize, report, config.language)
+            try:
+                await check_tokens(data, client.count_tokens, report, config.language)
+            except LlmUnavailable as e:
+                report.warnings.append(f"토큰 검사 실패: {e}")
         for name, n in report.tokens.items():
             print(f"  토큰  {name}: {n}")
         for w in report.warnings:

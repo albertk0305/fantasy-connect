@@ -73,8 +73,8 @@ M1의 비교에 필요한 만큼만 쓴다. 나머지는 M4 전에 채운다.
 같은 질문 세트로 Gemini 3.5 Flash-Lite가 목표 품질에 닿는지 확인하고, M2에 쓸 설정을 정한다.
 
 - [ ] Gemini API 키 발급 (무료 등급), `config/server.ko.local.yaml`에 저장 — [setup-windows.md](setup-windows.md)
-- [ ] 모델 이름, 추론 설정, 구조화 출력, 암시적 캐시, 토큰 세기 API를 **공식 문서로 확인**
-- [ ] LLM 어댑터 (Gemini). 로컬 LLM 클라이언트와 같은 자리에 바꿔 끼울 수 있게
+- [x] 모델 이름, 추론 설정, 단가를 **공식 문서로 확인** (`gemini-3.5-flash-lite`, minimal, $0.30/$2.50). 암시적 캐시 조건은 실제 호출의 캐시 토큰으로 확인
+- [x] LLM 어댑터 (Gemini). 로컬 LLM 어댑터와 같은 자리에 바꿔 끼울 수 있게 (PR #8)
 - [ ] 비교 스크립트(`eval/run.py`)를 Gemini로 돌리기. 형식은 JSON 응답 ([llm.md](llm.md) 4절)
 - [ ] 같은 질문 세트(`eval/ko/`), 긴 대화 대본으로 결과 저장, 블라인드 채점 ([eval.md](eval.md))
 - [ ] 로컬 모델 결과(Gemma 4 E4B, Nemotron)와 점수 비교

@@ -1,0 +1,3 @@
+# 이 파일을 server.ko.local.yaml 로 복사하고 키를 넣는다. server.ko.local.yaml 은 git에 올라가지 않는다.
+chat_llm:
+  api_key: "여기에 Gemini API 키"

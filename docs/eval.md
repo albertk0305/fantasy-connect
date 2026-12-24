@@ -47,13 +47,15 @@
 ## 3. 실행
 
 1. Gemini API 키를 `config/server.ko.local.yaml`에 넣는다 (무료 등급, [setup-windows.md](setup-windows.md)).
-2. `uv run python eval/run.py --label <이름> --model-config models/<모델>.yaml` 으로 질문 세트와 긴 대화를 돌린다. 빠른 확인은 `--only tia-daily-01 --no-long`.
-3. 설정(추론 수준, 프롬프트)을 바꿔 비교할 때는 label을 달리해 반복한다.
+2. `uv run python eval/run.py --label flash-lite` 로 질문 세트와 긴 대화를 돌린다 (모델은 설정 파일의 기본값). 빠른 확인은 `--only tia-daily-01 --no-long`.
+3. 비교 모델: `uv run python eval/run.py --label flash --model-config models/gemini-3.6-flash.yaml`. 설정(추론 수준, 프롬프트)을 바꿔 비교할 때도 label을 달리해 반복한다.
 4. 브라우저로 `eval/viewer.html`을 열고 "결과 폴더 열기"로 `eval/results`를 고른다. 채점이 끝나면 "점수 저장"으로 받은 파일을 `eval/results/`에 넣는다.
 
 - 각 항목을 두 번 생성한다. 샘플링 값은 `models/<모델>.yaml`을 따른다.
-- 숨긴 속마음 변형은 로컬 비교에서 효과가 없어 Gemini 점검에서는 기본으로 끈다. 필요하면 한 번만 따로 확인한다.
-- 질문 세트 1회는 약 100회 호출 + 긴 대화 50턴이다. 무료 등급의 분당·하루 요청 한도에 걸리지 않게 호출 사이에 간격을 둔다.
+- 숨긴 속마음 변형은 로컬 비교에서 효과가 없어 뺐다.
+- 질문 세트 1회는 92회 호출 + 긴 대화 50턴 (재생성 제외)이다. 무료 등급의 분당 한도에 걸리지 않게 호출 사이에 4초씩 쉰다 (`--interval`). 한도에 걸리면 30초부터 기다렸다가 다시 하고, 하루 한도면 멈추고 그때까지의 결과를 저장한다.
+- 검증에 실패한 응답(JSON 오류, 캐릭터 깨짐)은 서비스와 똑같이 한 번 다시 생성하고, 결과에 `regenerated`와 첫 응답의 문제를 남긴다.
+- 질문에 `expect`(예: 위기 질문은 `crisis: true`, 고백은 `confession: true`)를 적어 두면 평가 칸이 맞는지 잰다.
 - anchor는 마지막 유저 메시지 앞에 붙인다 (Gemini API에는 대화 중간 system 메시지가 없다).
 - 평가용 유저 닉네임은 "하루".
 

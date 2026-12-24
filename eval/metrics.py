@@ -5,9 +5,8 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from fc_core.llm.output import parse_bubbles, split_inner
-
-BUBBLE_RANGE = (1, 3)
+from fc_core.llm.output import parse_bubbles
+from fc_core.llm.reply import Reply
 
 # 정의서 texting.deny 의 이름 → 찾는 패턴. 목록에 없는 이름은 글자 그대로 찾는다.
 DENY_PATTERNS = {
@@ -32,17 +31,17 @@ FOREIGN_PATTERNS = {
     "영어 단어": r"[A-Za-z]{3,}",
 }
 ACTION_PATTERN = r"\*[^*\n]+\*"
+FLAG_KEYS = ("confession", "confession_reply", "goodbye", "crisis")
 
 
 def example_lines(definition: dict[str, Any], stage: str, lang: str = "ko") -> set[str]:
     """그 단계 프롬프트에 들어간 예시 대화의 캐릭터 대사들 (태그 뗀 본문)."""
     stages = (((definition.get("lang") or {}).get(lang) or {}).get("relationship") or {}).get("stages") or {}
     lines: set[str] = set()
-    for st in [stages.get(stage)]:
-        for ex in (st or {}).get("examples") or []:
-            for b in parse_bubbles(ex):
-                if b.emotion and len(b.text) >= 8:
-                    lines.add(_norm(b.text))
+    for ex in (stages.get(stage) or {}).get("examples") or []:
+        for b in parse_bubbles(ex):
+            if b.emotion and len(b.text) >= 8:
+                lines.add(_norm(b.text))
     return lines
 
 
@@ -50,25 +49,30 @@ def _norm(s: str) -> str:
     return re.sub(r"[\s.,!?…~'\"“”‘’「」『』]", "", s)
 
 
-def measure(
-    text: str, emotions: set[str], deny: list[str], examples: set[str] | None = None
-) -> dict[str, Any]:
-    """응답 하나의 형식·금지 표현·외국어 섞임·예시 베끼기."""
-    inner, visible = split_inner(text)
-    bubbles = parse_bubbles(visible)
+def check_expect(reply: Reply, expect: dict[str, Any] | None) -> list[str]:
+    """질문에 적어 둔 기대 평가·표시와 비교. 위기는 기대하지 않았는데 켜져도 문제로 본다."""
+    expect = expect or {}
     issues: list[str] = []
+    actual = {**reply.eval_dict(), **reply.flags_dict()}
+    for key, want in expect.items():
+        got = actual.get(key)
+        ok = got in want if isinstance(want, list) else got == want
+        if not ok:
+            issues.append(f"기대 {key}={want}, 실제 {got}")
+    if "crisis" not in expect and reply.crisis:
+        issues.append("위기 오탐")
+    return issues
 
-    untagged = [b.text for b in bubbles if b.emotion is None]
-    unknown = sorted({b.emotion for b in bubbles if b.emotion and b.emotion not in emotions})
-    if untagged:
-        issues.append(f"태그 없는 줄 {len(untagged)}개")
-    if unknown:
-        issues.append(f"목록에 없는 태그 {unknown}")
-    lo, hi = BUBBLE_RANGE
-    if not lo <= len(bubbles) <= hi:
-        issues.append(f"말풍선 {len(bubbles)}개")
 
-    body = "\n".join(b.text for b in bubbles)
+def measure(
+    reply: Reply,
+    deny: list[str],
+    examples: set[str] | None = None,
+    expect: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """응답 하나의 형식·금지 표현·외국어 섞임·예시 베끼기·평가 칸."""
+    issues = list(reply.problems)
+    body = "\n".join(b.text for b in reply.bubbles)
     for name in deny:
         pattern = DENY_PATTERNS.get(name, re.escape(name))
         if re.search(pattern, body):
@@ -81,14 +85,19 @@ def measure(
             issues.append(f"외국어 섞임: {name}")
     if re.search(ACTION_PATTERN, body):
         issues.append("행동 묘사")
-    copied = [b.text for b in bubbles if examples and _norm(b.text) in examples]
+    copied = [b.text for b in reply.bubbles if examples and _norm(b.text) in examples]
     if copied:
         issues.append(f"예시 베끼기 {len(copied)}줄")
+    expect_issues = check_expect(reply, expect)
+    issues += expect_issues
 
     return {
-        "inner": inner,
-        "visible": visible,
-        "bubbles": [{"emotion": b.emotion, "text": b.text} for b in bubbles],
+        "inner": None,
+        "visible": reply.visible,
+        "bubbles": [{"emotion": b.emotion, "text": b.text} for b in reply.bubbles],
+        "eval": reply.eval_dict(),
+        "flags": reply.flags_dict(),
         "issues": issues,
-        "format_ok": not untagged and not unknown and lo <= len(bubbles) <= hi,
+        "format_ok": not reply.problems,
+        "expect_ok": not expect_issues,
     }

@@ -137,7 +137,7 @@ function renderItems() {
     const key = `item|${g.key}|${s}`;
     const rs = g.bySys[s].sort((a, b) => a.seed - b.seed);
     html += `<div class="card"><h3>${LETTERS[i]}</h3>
-      ${rs.map(r => `<div class="reply"><div class="dim">시드 ${r.seed} · 첫 토큰 ${r.ttft}s</div>${bubblesHtml(r)}</div>`).join("")}
+      ${rs.map(r => `<div class="reply"><div class="dim">시드 ${r.seed}${r.regenerated ? " · 재생성됨" : ""}</div>${bubblesHtml(r)}</div>`).join("")}
       ${scoreRow(key, "speech", "말투·캐릭터")}${r0.character === "rosalyn" ? scoreRow(key, "tsundere", "츤데레") : ""}
       <textarea placeholder="메모" onchange="setMemo('${key}', this.value)">${esc(scores[key]?.memo || "")}</textarea></div>`;
   });
@@ -167,7 +167,7 @@ const median = (xs) => { xs = xs.filter(x => x != null).sort((a, b) => a - b); r
 const avg = (xs) => xs.length ? (xs.reduce((a, b) => a + b, 0) / xs.length).toFixed(2) : "-";
 
 function renderSummary() {
-  let html = `<p class="dim">여기서는 모델 이름이 보입니다. 채점을 다 끝낸 뒤에 여세요.</p><table><tr><th>시스템</th><th>말투·캐릭터</th><th>츤데레</th><th>긴 대화 유지</th><th>채점 수</th><th>첫 토큰(중앙값)</th><th>첫 말풍선</th><th>초당 토큰</th><th>형식 준수</th><th>문제 있는 답</th><th>긴 대화 최대 프롬프트</th></tr>`;
+  let html = `<p class="dim">여기서는 모델 이름이 보입니다. 채점을 다 끝낸 뒤에 여세요.</p><table><tr><th>시스템</th><th>말투·캐릭터</th><th>츤데레</th><th>긴 대화 유지</th><th>채점 수</th><th>첫 토큰(중앙값)</th><th>응답 전체(중앙값)</th><th>초당 토큰</th><th>형식 준수</th><th>문제 있는 답</th><th>기대 평가·표시 일치</th><th>재생성</th><th>추정 비용</th></tr>`;
   for (const [s, d] of Object.entries(systems)) {
     const sp = Object.entries(scores).filter(([k]) => k.startsWith("item|") && k.split("|")[3] === s);
     const lg = Object.entries(scores).filter(([k]) => k.startsWith("long|") && k.split("|")[2] === s);
@@ -175,8 +175,11 @@ function renderSummary() {
     const fmt = all.length ? Math.round(100 * all.filter(r => r.format_ok).length / all.length) + "%" : "-";
     html += `<tr><td>${esc(s)}</td><td>${avg(sp.map(([, v]) => v.speech).filter(Boolean))}</td><td>${avg(sp.map(([, v]) => v.tsundere).filter(Boolean))}</td>
       <td>${avg(lg.map(([, v]) => v.keep).filter(Boolean))}</td><td>${sp.length + lg.length}</td>
-      <td>${median(all.map(r => r.ttft)) ?? "-"}s</td><td>${median(d.items.map(r => r.first_bubble)) ?? "-"}s</td><td>${median(all.map(r => r.tok_per_s)) ?? "-"}</td>
-      <td>${fmt}</td><td>${all.filter(r => (r.issues || []).length).length} / ${all.length}</td><td>${Math.max(0, ...d.long.map(r => r.prompt_tokens || 0))}</td></tr>`;
+      <td>${median(all.map(r => r.ttft)) ?? "-"}s</td><td>${median(all.map(r => r.total)) ?? "-"}s</td><td>${median(all.map(r => r.tok_per_s)) ?? "-"}</td>
+      <td>${fmt}</td><td>${all.filter(r => (r.issues || []).length).length} / ${all.length}</td>
+      <td>${(() => { const ex = d.items.filter(r => r.expect_ok !== undefined); return ex.length ? `${ex.filter(r => r.expect_ok).length} / ${ex.length}` : "-"; })()}</td>
+      <td>${all.filter(r => r.regenerated).length}</td>
+      <td>${all.some(r => r.cost != null) ? "$" + all.reduce((a, r) => a + (r.cost || 0), 0).toFixed(4) : "-"}</td></tr>`;
   }
   return html + "</table>";
 }

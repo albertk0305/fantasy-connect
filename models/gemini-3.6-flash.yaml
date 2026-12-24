@@ -1,0 +1,13 @@
+# Gemini 3.6 Flash (Flash-Lite가 부족할 때 갈아탈 후보. M1 비교용)
+# gemini-3.5-flash 는 3.6 Flash로 자동 연결되므로 3.6을 직접 쓴다.
+# 단가: https://ai.google.dev/gemini-api/docs/latest-model (2026-12-24 확인)
+name: gemini-3.6-flash
+provider: gemini
+model: gemini-3.6-flash
+thinking_level: minimal   # 기본은 medium. Flash-Lite와 같은 조건으로 비교
+max_output_tokens: 800
+sampling: {}
+price:
+  input: 1.50
+  output: 7.50
+  cached_input:

@@ -1,0 +1,10 @@
+# 로컬 LLM(llama-server) 설정 예시. 지금은 쓰지 않는다 (D37, 나중에 할 것).
+# 쓰려면 server.ko.local.yaml 에서 chat_llm.provider: llama, base_url, model_config 를 이 파일로.
+name: local-example
+provider: llama
+model: ""            # llama-server는 띄운 모델 하나만 쓰므로 비워 둔다
+max_output_tokens: 400
+sampling:
+  temperature: 1.0
+  top_p: 0.95
+price: {}

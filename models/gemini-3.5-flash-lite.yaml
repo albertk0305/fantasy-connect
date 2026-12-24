@@ -1,0 +1,13 @@
+# Gemini 3.5 Flash-Lite (기본 대화 모델, llm.md 1절)
+# 모델 이름과 단가: https://ai.google.dev/gemini-api/docs/latest-model (2026-12-24 확인)
+# Gemini 3 계열은 temperature 등 샘플링 값을 바꾸지 말라고 권장한다 → sampling 비워 둠
+name: gemini-3.5-flash-lite
+provider: gemini
+model: gemini-3.5-flash-lite
+thinking_level: minimal
+max_output_tokens: 800
+sampling: {}
+price:            # 1M 토큰당 달러 (유료 등급)
+  input: 0.30
+  output: 2.50
+  cached_input:   # 확인 전. 비어 있으면 input 단가로 계산 (비용을 높게 잡음)

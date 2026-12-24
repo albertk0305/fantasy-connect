@@ -38,17 +38,29 @@ uv sync
 
 ## 5. 로컬 설정 (API 키)
 
-`config/server.ko.local.yaml`을 만들고 키를 적는다. 이 파일은 git에서 빠져 있다 (`config/*.local.yaml`).
+예시 파일을 복사해 `config/server.ko.local.yaml`을 만들고 키를 넣는다. 이 파일은 git에서 빠져 있다 (`config/*.local.yaml`).
+
+```powershell
+Copy-Item config\server.ko.local.yaml.example config\server.ko.local.yaml
+notepad config\server.ko.local.yaml
+```
 
 ```yaml
 chat_llm:
-  provider: gemini
   api_key: "여기에 API 키"
 ```
 
 - 키를 다른 파일, 스크립트, 커밋 메시지에 붙여 넣지 않는다.
 - 키가 새어 나갔다고 생각되면 AI Studio에서 바로 지우고 새로 만든다.
-- 정확한 설정 칸 이름은 Gemini 연결 코드(M1)를 넣을 때 정해지고, 이 절도 그때 고친다.
+- 쓰는 모델은 `config/server.ko.yaml`의 `chat_llm.model_config` (기본 `models/gemini-3.5-flash-lite.yaml`).
+
+연결 확인:
+
+```powershell
+uv run python scripts/check_gemini.py
+```
+
+티아의 답(말풍선), 응답 시간, 토큰 수, 추정 비용이 나오면 된다.
 
 ## 6. 실행 (터미널 두 개)
 
@@ -66,21 +78,23 @@ PowerShell이 스크립트 실행을 막으면, 한 번만 실행한다:
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 ```
 
-브라우저에서 `http://localhost:5173`을 열어 "마법 연결이 준비되었어요."가 보이면 프론트 → server 연결까지 된 것이다. Gemini 연결 상태 확인은 M1에서 추가한다.
+브라우저에서 `http://localhost:5173`을 열어 "마법 연결이 준비되었어요."가 보이면 프론트 → server 연결과 API 키 설정까지 된 것이다 (실제 호출 확인은 5절의 `check_gemini.py`).
 
 ## 7. 확인 스크립트
 
 ```powershell
-# 캐릭터 정의서 검사 (구조만. 토큰 수는 Gemini 토큰 세기로 바꾼 뒤)
-uv run python scripts/check_characters.py --no-tokens
-```
+# Gemini 연결 확인 (5절)
+uv run python scripts/check_gemini.py
 
-- `bench_llm.py`, `check_roundtrip.py`, `check_sqlite_vec.py`는 로컬 LLM 시절의 확인 스크립트다. Gemini 연결 코드를 넣을 때 정리한다.
+# 캐릭터 정의서 검사 (API 키가 있으면 Gemini 토큰 세기로 토큰 수도 잰다)
+uv run python scripts/check_characters.py
+```
 
 ## 문제가 생기면
 
 | 증상 | 확인할 것 |
 |---|---|
-| 응답 대신 "마력이 흐트러졌다"는 문구만 나옴 | API 키가 로컬 설정에 있는지, 인터넷 연결, 무료 등급 요청 한도 |
+| `check_gemini.py`가 "API 키가 없습니다" | `config/server.ko.local.yaml`의 `chat_llm.api_key` |
+| 화면에 "마력이 흐트러졌다"는 문구만 나옴 | API 키가 로컬 설정에 있는지, 인터넷 연결, 무료 등급 요청 한도 |
 | 요청 한도 초과 (429) | 무료 등급의 분당·하루 한도. 잠시 기다리거나 eval 실행 간격을 늘린다 |
 | 스크립트가 `uv`를 못 찾음 | 1절 설치 후 터미널을 새로 열었는지 |

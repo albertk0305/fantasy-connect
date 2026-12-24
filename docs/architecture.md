@@ -221,7 +221,7 @@ fantasy-connect/
 └── data/                  SQLite DB (git 제외)
 ```
 
-- 로컬 LLM 시절의 파일(`scripts/start-llama.ps1`, `models/`의 GGUF 설정, llama 클라이언트)은 Gemini 연결 코드를 넣을 때 정리한다. M1 비교 결과(`eval/results/2026-12-21_*`)는 기록으로 남긴다.
+- 로컬 LLM 시절의 실행·측정 스크립트와 GGUF 설정은 M1에서 지웠다. llama-server 어댑터(`llm/llama.py`)와 M1 비교 결과(`eval/results/2026-12-21_*`)는 남겨 둔다 (D37).
 
 ## 11. 설정
 

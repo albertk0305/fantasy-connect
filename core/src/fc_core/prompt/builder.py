@@ -129,3 +129,8 @@ def build_prompt(
     text = f"(잊지 말 것: {anchor})\n\n{user_message}" if anchor else user_message
     messages.append(Message("user", text))
     return Prompt(system=system, messages=messages)
+
+
+def with_crisis(prompt: Prompt, lang: str = "ko") -> Prompt:
+    """위기 대응 지시를 더한 프롬프트 (safety.md 4절). 위기 표시가 켜진 턴을 다시 생성할 때 쓴다."""
+    return Prompt(system=prompt.system + "\n\n" + _read(lang, "crisis"), messages=prompt.messages)

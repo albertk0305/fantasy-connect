@@ -87,7 +87,8 @@ $("#dir").addEventListener("change", async (e) => {
     if (!fs["responses.jsonl"]) continue;
     const meta = fs["meta.json"] ? JSON.parse(await fs["meta.json"].text()) : { label: folder };
     const label = meta.label || folder;
-    const parse = async (f) => f ? (await f.text()).split("\n").filter(Boolean).map(JSON.parse) : [];
+    // 호출에 실패한 기록(error)은 채점할 답이 없으므로 건너뛴다
+    const parse = async (f) => f ? (await f.text()).split("\n").filter(Boolean).map(JSON.parse).filter(r => !r.error) : [];
     for (const r of await parse(fs["responses.jsonl"])) {
       const s = sysName(label, r.variant);
       (systems[s] ??= { meta, items: [], long: [] }).items.push(r);

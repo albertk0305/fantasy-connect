@@ -98,3 +98,12 @@ def test_llama_adapter_roundtrip():
     adapter = LlamaAdapter("http://llm", ModelConfig(name="x", provider="llama"), transport=httpx.MockTransport(handler))
     assert asyncio.run(adapter.generate(PROMPT)).text == "안녕"
     assert asyncio.run(adapter.count_tokens("x")) == 3
+
+
+def test_gemini_server_error_is_busy():
+    from fc_core.llm import LlmBusy
+
+    err = errors.ServerError(503, {"error": {"message": "high demand", "status": "UNAVAILABLE"}})
+    adapter = GeminiAdapter("k", MODEL, client=_client(FakeModels(error=err)))
+    with pytest.raises(LlmBusy):
+        asyncio.run(adapter.generate(PROMPT))

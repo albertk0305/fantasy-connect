@@ -18,8 +18,8 @@ import yaml
 
 from fc_core.config import load_config
 from fc_core.llm import LlmUnavailable, make_adapter
-from fc_core.llm.reply import parse_reply, response_schema
-from fc_core.prompt import build_prompt
+from fc_core.llm.turn import generate_turn
+from fc_core.prompt import build_prompt, with_crisis
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -44,20 +44,22 @@ async def main() -> int:
     stage = next(iter(data["lang"]["ko"]["relationship"]["stages"]))
     prompt = build_prompt(data, stage=stage, history=[], user_message=args.message, user_name="하루")
     try:
-        result = await adapter.generate(prompt, schema=response_schema(emotions))
+        out = await generate_turn(adapter, prompt, emotions, crisis_prompt=with_crisis(prompt))
     except LlmUnavailable as e:
         print(f"호출 실패: {e}")
         return 1
     finally:
         await adapter.aclose()
 
-    reply = parse_reply(result.text, emotions)
+    reply, result = out.reply, out.results[-1]
     u = result.usage
     print(f"모델: {adapter.model_name}")
     print(f"응답 시간: {result.latency}s, 종료 이유: {result.finish_reason}, 막힘: {result.blocked}")
     print(f"토큰: 입력 {u.input_tokens} (캐시 {u.cached_tokens}), 출력 {u.output_tokens}, 추론 {u.thoughts_tokens}")
     if result.cost is not None:
-        print(f"추정 비용 (유료 등급 기준): ${result.cost:.5f}  (1,000턴이면 약 ${result.cost * 1000:.2f})")
+        print(f"추정 비용 (유료 등급 기준): ${out.cost:.5f}  (1,000턴이면 약 ${out.cost * 1000:.2f})")
+    if out.regenerated:
+        print(f"다시 생성: {out.regenerated}")
     print("\n" + (reply.visible or result.text))
     print(f"\n평가: {reply.eval_dict()}  표시: {reply.flags_dict()}")
     if reply.problems:

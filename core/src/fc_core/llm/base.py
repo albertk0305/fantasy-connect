@@ -14,6 +14,10 @@ class LlmRateLimited(LlmUnavailable):
     """요청 한도에 걸렸을 때 (HTTP 429)."""
 
 
+class LlmBusy(LlmUnavailable):
+    """서버 쪽 일시 오류 (HTTP 5xx, 과부하). 잠시 뒤 다시 하면 되는 경우가 많다."""
+
+
 class LlmNotConfigured(LlmUnavailable):
     """API 키나 모델 설정이 없을 때."""
 

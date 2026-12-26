@@ -14,7 +14,7 @@ from google import genai
 from google.genai import errors, types
 
 from ..config import ModelConfig
-from .base import LlmRateLimited, LlmResult, LlmUnavailable, Prompt, Usage
+from .base import LlmBusy, LlmRateLimited, LlmResult, LlmUnavailable, Prompt, Usage
 
 BLOCK_REASONS = {"SAFETY", "BLOCKLIST", "PROHIBITED_CONTENT", "SPII", "RECITATION"}
 
@@ -69,6 +69,8 @@ class GeminiAdapter:
         except errors.APIError as e:
             if e.code == 429:
                 raise LlmRateLimited(str(e)) from e
+            if e.code is not None and e.code >= 500:
+                raise LlmBusy(f"Gemini 서버 오류 {e.code}: {e}") from e
             raise LlmUnavailable(f"Gemini API 오류 {e.code}: {e}") from e
         except Exception as e:  # 네트워크, 시간 초과
             raise LlmUnavailable(f"Gemini 연결 실패: {e}") from e

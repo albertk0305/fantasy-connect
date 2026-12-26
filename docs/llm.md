@@ -69,7 +69,7 @@
 | `bubbles` | 말풍선 **1~3개**. 감정은 그 캐릭터의 `meta.emotions` 안에서. 행동 묘사(`*웃는다*`)와 서술은 쓰지 않는다 |
 | `eval.category` | 이번 유저 메시지의 분류. 친밀도 변화의 **제안**이다. 코드가 점수로 바꾸고 상한, 감쇠, 상처받음 규칙을 적용한다 ([relationship.md](relationship.md) 6~7절) |
 | `eval.repetitive`, `eval.apology` | 반복 감쇠, 상처받음 회복에 쓴다 |
-| `flags.confession`, `confession_reply` | 유저의 고백, 캐릭터 고백에 대한 답 (`accept` / `decline` / `null`) |
+| `flags.confession`, `confession_reply` | 유저의 고백, 캐릭터 고백에 대한 답 (`accept` / `decline` / `none`). 모델이 유저의 고백에도 `decline`을 넣는 일이 있어서, 코드는 캐릭터가 고백하고 답을 기다리는 중일 때만 `confession_reply`를 본다 |
 | `flags.goodbye` | 유저가 떠나는 말을 했는가. 참이면 이 응답이 작별 인사가 되고 코드가 세션을 닫는다 |
 | `flags.crisis` | 위기 상황으로 보이는가. 응답 자체는 공통 규칙대로 진지하게 걱정하고, 코드는 기록하고 게이지로 끊지 않는다 ([safety.md](safety.md) 4절) |
 
@@ -83,6 +83,7 @@
 - JSON 형식이 깨졌거나, 캐릭터를 깨는 말("저는 AI입니다", "언어 모델로서", "AI 어시스턴트" 등)이 들어 있으면 **한 번 다시 요청한다.** 금지 표현 목록은 `prompts/ko/`에 둔다.
 - 목록에 없는 감정은 `neutral`, 넘치는 말풍선은 자른다.
 - 다시 요청해도 실패하면 세계관 안의 오류 문구.
+- `flags.crisis`가 켜지면 위기 지시를 더해 한 번 다시 생성한다 (D43). 위기 턴은 호출이 두 번이 되지만 드물다.
 - 재생성 횟수와 사유를 기록해 프롬프트 개선에 쓴다.
 
 ## 6. 요약과 기억 호출

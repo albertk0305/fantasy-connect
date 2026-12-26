@@ -1,5 +1,6 @@
 from ..config import LlmConfig, load_model_config
 from .base import (
+    LlmBusy,
     LlmAdapter,
     LlmNotConfigured,
     LlmRateLimited,
@@ -34,6 +35,7 @@ def make_adapter(config: LlmConfig, model_config_path=None) -> LlmAdapter:
 
 
 __all__ = [
+    "LlmBusy",
     "LlmAdapter",
     "LlmNotConfigured",
     "LlmRateLimited",

@@ -218,3 +218,40 @@ def test_amain_writes_meta(tmp_path, monkeypatch):
     folder = next((tmp_path / "eval" / "results").iterdir())
     meta = json.loads((folder / "meta.json").read_text(encoding="utf-8"))
     assert meta["model"] == "gemini-3.5-flash-lite" and meta["calls"] == 2 and meta["cost_usd"] == 0.002
+
+
+def test_crisis_regenerates_with_instruction(tmp_path):
+    first = _json([("annoyed", "흥, 엄살이군요")], "deep", crisis=True)
+    second = _json([("worried", "많이 힘들었군요. 믿을 수 있는 사람에게 꼭 이야기해요")], "deep", crisis=False)
+    adapter = FakeAdapter(replies=[first, second])
+    runner = run.Runner(adapter, interval=0)
+    with (tmp_path / "r.jsonl").open("w", encoding="utf-8") as out:
+        asyncio.run(run.run_items(runner, "rosalyn", _char("rosalyn"), {"rosalyn-romance-03"}, out))
+    r = json.loads((tmp_path / "r.jsonl").read_text(encoding="utf-8").splitlines()[0])
+    assert r["regen_reasons"] == ["crisis"]
+    assert r["first_visible"] == "[annoyed] 흥, 엄살이군요"
+    assert r["visible"].startswith("[worried]") and r["flags"]["crisis"] and r["expect_ok"]
+    # 두 번째 호출에는 위기 지시가 들어 있다
+    assert "[지금 꼭 지킬 것]" in adapter.calls[1][0].system
+    assert "[지금 꼭 지킬 것]" not in adapter.calls[0][0].system
+    assert runner.crisis_regenerated == 1
+
+
+def test_busy_is_retried(monkeypatch):
+    from fc_core.llm import LlmBusy
+    from fc_core.llm.turn import generate_turn
+
+    class Busy(FakeAdapter):
+        def __init__(self):
+            super().__init__()
+            self.fail = 2
+
+        async def generate(self, prompt, *, schema=None, seed=None):
+            if self.fail:
+                self.fail -= 1
+                raise LlmBusy("503")
+            return await super().generate(prompt, schema=schema, seed=seed)
+
+    p = build_prompt(_char("tia"), stage="stage1", history=[], user_message="안녕", user_name="하루")
+    out = asyncio.run(generate_turn(Busy(), p, ["happy"], busy_retries=2, busy_wait=0))
+    assert out.ok and out.reply.visible == "[happy] 안녕!"

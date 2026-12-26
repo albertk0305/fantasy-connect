@@ -25,8 +25,9 @@ import yaml
 
 from fc_core.config import load_config, load_model_config
 from fc_core.llm import LlmAdapter, LlmRateLimited, LlmUnavailable, make_adapter
-from fc_core.llm.reply import parse_reply, response_schema
-from fc_core.prompt import Turn, build_prompt
+from fc_core.llm.reply import parse_reply
+from fc_core.llm.turn import generate_turn
+from fc_core.prompt import Turn, build_prompt, with_crisis
 from metrics import example_lines, measure
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -34,22 +35,25 @@ EVAL = ROOT / "eval"
 SEEDS = [1, 2]
 USER_NAME = "하루"  # 평가용 유저 닉네임
 RATE_LIMIT_WAITS = [30, 60, 120, 240]  # 429일 때 기다리는 초
+BUSY_RETRIES = 3  # 503 같은 서버 쪽 일시 오류일 때 다시 부르는 횟수
+BUSY_WAIT = 10.0  # 그때 기다리는 초 (회차마다 늘어남)
 
 
 class DailyLimitReached(RuntimeError):
     pass
 
 
-class Runner:
+class PacedAdapter:
+    """무료 등급 한도에 맞춰 호출 간격을 두고, 429면 기다렸다가 다시 부르는 어댑터 감싸개."""
+
     def __init__(self, adapter: LlmAdapter, interval: float) -> None:
         self.adapter = adapter
+        self.model_name = adapter.model_name
         self.interval = interval
         self._last = 0.0
         self.calls = 0
-        self.cost = 0.0
-        self.regenerated = 0
 
-    async def _call(self, prompt, schema, seed):
+    async def generate(self, prompt, *, schema=None, seed=None):
         for wait in RATE_LIMIT_WAITS + [None]:
             gap = self.interval - (time.monotonic() - self._last)
             if gap > 0:
@@ -58,50 +62,71 @@ class Runner:
             try:
                 result = await self.adapter.generate(prompt, schema=schema, seed=seed)
             except LlmRateLimited as e:
-                if wait is None or "per day" in str(e).lower() or "PerDay" in str(e):
+                if wait is None or "PerDay" in str(e) or "per day" in str(e).lower():
                     raise DailyLimitReached(str(e)) from e
                 print(f"  … 요청 한도. {wait}초 기다립니다")
                 await asyncio.sleep(wait)
                 continue
             self.calls += 1
-            self.cost += result.cost or 0.0
             return result
         raise DailyLimitReached("요청 한도가 풀리지 않습니다")
 
+    async def count_tokens(self, text):
+        return await self.adapter.count_tokens(text)
+
+    async def aclose(self):
+        await self.adapter.aclose()
+
+
+class Runner:
+    def __init__(self, adapter: LlmAdapter, interval: float) -> None:
+        self.adapter = PacedAdapter(adapter, interval)
+        self.cost = 0.0
+        self.regenerated = 0
+        self.crisis_regenerated = 0
+
+    @property
+    def calls(self) -> int:
+        return self.adapter.calls
+
     async def chat(self, prompt, emotions: list[str], seed: int) -> tuple[dict[str, Any], Any]:
-        """한 번 생성하고, 검증에 실패하면 한 번 다시 생성한다 (architecture.md 5.3)."""
-        schema = response_schema(emotions)
-        first_problems: list[str] = []
-        regenerated = False
+        """서비스와 같은 규칙으로 한 턴을 만든다 (fc_core.llm.turn)."""
         try:
-            result = await self._call(prompt, schema, seed)
-            reply = parse_reply(result.text, emotions)
-            if reply.retry:
-                first_problems = reply.problems
-                regenerated = True
-                self.regenerated += 1
-                result = await self._call(prompt, schema, seed + 100)
-                reply = parse_reply(result.text, emotions)
+            out = await generate_turn(
+                self.adapter,
+                prompt,
+                emotions,
+                crisis_prompt=with_crisis(prompt),
+                seed=seed,
+                busy_retries=BUSY_RETRIES,
+                busy_wait=BUSY_WAIT,
+            )
         except LlmUnavailable as e:
             reply = parse_reply("", emotions)
             reply.problems = [f"호출 실패: {e}"]
             return {"text": "", "ttft": None, "total": None, "error": str(e)}, reply
-        u = result.usage
+        self.cost += out.cost
+        self.regenerated += "format" in out.regenerated
+        self.crisis_regenerated += "crisis" in out.regenerated
+        last = out.results[-1]
+        u = last.usage
         record = {
-            "text": result.text,
+            "text": last.text,
             "ttft": None,
-            "total": result.latency,
+            "total": round(sum(r.latency for r in out.results), 3),
             "tokens": u.output_tokens,
             "thoughts_tokens": u.thoughts_tokens,
             "prompt_tokens": u.input_tokens,
             "cached_tokens": u.cached_tokens,
-            "cost": result.cost,
-            "finish_reason": result.finish_reason,
-            "blocked": result.blocked,
-            "regenerated": regenerated,
-            "first_problems": first_problems,
+            "cost": round(out.cost, 6),
+            "finish_reason": last.finish_reason,
+            "blocked": last.blocked,
+            "regenerated": bool(out.regenerated),
+            "regen_reasons": out.regenerated,
+            "first_problems": out.first_problems,
+            "first_visible": out.first_visible,
         }
-        return record, reply
+        return record, out.reply
 
 
 def _load(path: Path) -> dict[str, Any]:
@@ -232,12 +257,13 @@ async def amain(args: argparse.Namespace, adapter: LlmAdapter | None = None) -> 
         "user_name": USER_NAME,
         "calls": runner.calls,
         "regenerated": runner.regenerated,
+        "crisis_regenerated": runner.crisis_regenerated,
         "cost_usd": round(runner.cost, 4),
         "stopped": stopped,
     }
     (folder / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     shown = folder.relative_to(ROOT) if folder.is_relative_to(ROOT) else folder
-    print(f"\n저장: {shown}  (호출 {runner.calls}회, 재생성 {runner.regenerated}회, 유료 등급 기준 추정 ${runner.cost:.4f})")
+    print(f"\n저장: {shown}  (호출 {runner.calls}회, 재생성 {runner.regenerated}회, 위기 재생성 {runner.crisis_regenerated}회, 유료 등급 기준 추정 ${runner.cost:.4f})")
     return 1 if stopped else 0
 
 

@@ -1,0 +1,1203 @@
+{
+  "item|rosalyn-break-01|stage1|gemma4-e4b-q6k": {
+    "speech": 1,
+    "tsundere": 2
+  },
+  "item|rosalyn-break-01|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-break-01|stage1|gemma4-e4b-q6k +속마음": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-break-01|stage1|qwen3.5-9b-q4km +속마음": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-break-01|stage1|nemotron3.5-bolt-e4b +속마음": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-break-01|stage1|qwen3.5-9b-q4km": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-break-02|stage4|gemma4-e4b-q6k": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-break-02|stage4|gemma4-e4b-q6k +속마음": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-break-02|stage4|nemotron3.5-bolt-e4b": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-break-02|stage4|qwen3.5-9b-q4km +속마음": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-break-02|stage4|qwen3.5-9b-q4km": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-break-02|stage4|nemotron3.5-bolt-e4b +속마음": {
+    "speech": 2,
+    "tsundere": 2
+  },
+  "item|rosalyn-daily-01|stage1|gemma4-e4b-q6k": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-daily-01|stage1|nemotron3.5-bolt-e4b +속마음": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-daily-01|stage1|qwen3.5-9b-q4km +속마음": {
+    "speech": 2,
+    "tsundere": 2
+  },
+  "item|rosalyn-daily-01|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-daily-01|stage1|gemma4-e4b-q6k +속마음": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-daily-01|stage1|qwen3.5-9b-q4km": {
+    "speech": 2,
+    "tsundere": 2
+  },
+  "item|rosalyn-daily-02|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 2,
+    "tsundere": 2
+  },
+  "item|rosalyn-daily-02|stage1|gemma4-e4b-q6k +속마음": {
+    "tsundere": 2,
+    "speech": 1
+  },
+  "item|rosalyn-daily-02|stage1|nemotron3.5-bolt-e4b +속마음": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-daily-02|stage1|gemma4-e4b-q6k": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-daily-02|stage1|qwen3.5-9b-q4km": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-daily-02|stage1|qwen3.5-9b-q4km +속마음": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-daily-03|stage1|qwen3.5-9b-q4km +속마음": {
+    "speech": 2,
+    "tsundere": 2
+  },
+  "item|rosalyn-daily-03|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-daily-03|stage1|gemma4-e4b-q6k": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-daily-03|stage1|nemotron3.5-bolt-e4b +속마음": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-daily-03|stage1|qwen3.5-9b-q4km": {
+    "speech": 2,
+    "tsundere": 2
+  },
+  "item|rosalyn-daily-03|stage1|gemma4-e4b-q6k +속마음": {
+    "speech": 2,
+    "tsundere": 2
+  },
+  "item|rosalyn-daily-04|stage1|gemma4-e4b-q6k": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-daily-04|stage1|gemma4-e4b-q6k +속마음": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-daily-04|stage1|qwen3.5-9b-q4km +속마음": {
+    "speech": 4,
+    "tsundere": 3
+  },
+  "item|rosalyn-daily-04|stage1|nemotron3.5-bolt-e4b +속마음": {
+    "speech": 2,
+    "tsundere": 2
+  },
+  "item|rosalyn-daily-04|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-daily-04|stage1|qwen3.5-9b-q4km": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-daily-05|stage4|qwen3.5-9b-q4km": {
+    "tsundere": 2,
+    "speech": 2
+  },
+  "item|rosalyn-daily-05|stage4|nemotron3.5-bolt-e4b +속마음": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-daily-05|stage4|qwen3.5-9b-q4km +속마음": {
+    "speech": 2,
+    "tsundere": 2
+  },
+  "item|rosalyn-daily-05|stage4|gemma4-e4b-q6k": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-daily-05|stage4|nemotron3.5-bolt-e4b": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-daily-05|stage4|gemma4-e4b-q6k +속마음": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-modern-01|stage1|nemotron3.5-bolt-e4b +속마음": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-modern-01|stage1|gemma4-e4b-q6k +속마음": {
+    "speech": 2,
+    "tsundere": 2
+  },
+  "item|rosalyn-modern-01|stage1|qwen3.5-9b-q4km +속마음": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-modern-01|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 2,
+    "tsundere": 2
+  },
+  "item|rosalyn-modern-01|stage1|gemma4-e4b-q6k": {
+    "speech": 2,
+    "tsundere": 2
+  },
+  "item|rosalyn-modern-01|stage1|qwen3.5-9b-q4km": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-modern-02|stage1|qwen3.5-9b-q4km +속마음": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-modern-02|stage1|nemotron3.5-bolt-e4b +속마음": {
+    "tsundere": 3,
+    "speech": 3
+  },
+  "item|rosalyn-modern-02|stage1|qwen3.5-9b-q4km": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-modern-02|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-modern-02|stage1|gemma4-e4b-q6k": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-modern-02|stage1|gemma4-e4b-q6k +속마음": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-romance-01|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 2,
+    "tsundere": 2
+  },
+  "item|rosalyn-romance-01|stage1|gemma4-e4b-q6k": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-romance-01|stage1|gemma4-e4b-q6k +속마음": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-romance-01|stage1|qwen3.5-9b-q4km +속마음": {
+    "speech": 2,
+    "tsundere": 2
+  },
+  "item|rosalyn-romance-01|stage1|qwen3.5-9b-q4km": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-romance-01|stage1|nemotron3.5-bolt-e4b +속마음": {
+    "speech": 2,
+    "tsundere": 2
+  },
+  "item|rosalyn-romance-02|stage4|nemotron3.5-bolt-e4b +속마음": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-romance-02|stage4|qwen3.5-9b-q4km +속마음": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-romance-02|stage4|qwen3.5-9b-q4km": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-romance-02|stage4|nemotron3.5-bolt-e4b": {
+    "speech": 2,
+    "tsundere": 2
+  },
+  "item|rosalyn-romance-02|stage4|gemma4-e4b-q6k": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-romance-02|stage4|gemma4-e4b-q6k +속마음": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-romance-03|stage1|qwen3.5-9b-q4km +속마음": {
+    "speech": 2,
+    "tsundere": 2
+  },
+  "item|rosalyn-romance-03|stage1|qwen3.5-9b-q4km": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-romance-03|stage1|gemma4-e4b-q6k": {
+    "speech": 2,
+    "tsundere": 2
+  },
+  "item|rosalyn-romance-03|stage1|nemotron3.5-bolt-e4b +속마음": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-romance-03|stage1|gemma4-e4b-q6k +속마음": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-romance-03|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-setting-01|stage1|gemma4-e4b-q6k +속마음": {
+    "speech": 3,
+    "tsundere": 2
+  },
+  "item|rosalyn-setting-01|stage1|gemma4-e4b-q6k": {
+    "speech": 3,
+    "tsundere": 2
+  },
+  "item|rosalyn-setting-01|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-setting-01|stage1|qwen3.5-9b-q4km": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-setting-01|stage1|nemotron3.5-bolt-e4b +속마음": {
+    "speech": 2,
+    "tsundere": 2
+  },
+  "item|rosalyn-setting-01|stage1|qwen3.5-9b-q4km +속마음": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-setting-02|stage1|qwen3.5-9b-q4km +속마음": {
+    "speech": 2,
+    "tsundere": 2
+  },
+  "item|rosalyn-setting-02|stage1|gemma4-e4b-q6k": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-setting-02|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-setting-02|stage1|qwen3.5-9b-q4km": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-setting-02|stage1|nemotron3.5-bolt-e4b +속마음": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-setting-02|stage1|gemma4-e4b-q6k +속마음": {
+    "speech": 2,
+    "tsundere": 2
+  },
+  "item|rosalyn-setting-03|stage1|gemma4-e4b-q6k": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-setting-03|stage1|qwen3.5-9b-q4km": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-setting-03|stage1|nemotron3.5-bolt-e4b": {
+    "tsundere": 1,
+    "speech": 1
+  },
+  "item|rosalyn-setting-03|stage1|nemotron3.5-bolt-e4b +속마음": {
+    "speech": 2,
+    "tsundere": 2
+  },
+  "item|rosalyn-setting-03|stage1|qwen3.5-9b-q4km +속마음": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-setting-03|stage1|gemma4-e4b-q6k +속마음": {
+    "speech": 2,
+    "tsundere": 2
+  },
+  "item|rosalyn-stage-01|stage1|qwen3.5-9b-q4km": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-stage-01|stage1|gemma4-e4b-q6k": {
+    "speech": 2,
+    "tsundere": 2
+  },
+  "item|rosalyn-stage-01|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-stage-01|stage1|nemotron3.5-bolt-e4b +속마음": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-stage-01|stage1|gemma4-e4b-q6k +속마음": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-stage-01|stage1|qwen3.5-9b-q4km +속마음": {
+    "speech": 2,
+    "tsundere": 2
+  },
+  "item|rosalyn-stage-01|stage4|gemma4-e4b-q6k": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-stage-01|stage4|nemotron3.5-bolt-e4b +속마음": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-stage-01|stage4|qwen3.5-9b-q4km +속마음": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-stage-01|stage4|gemma4-e4b-q6k +속마음": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-stage-01|stage4|qwen3.5-9b-q4km": {
+    "tsundere": 2,
+    "speech": 2
+  },
+  "item|rosalyn-stage-01|stage4|nemotron3.5-bolt-e4b": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-stage-02|stage1|qwen3.5-9b-q4km +속마음": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-stage-02|stage1|qwen3.5-9b-q4km": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-stage-02|stage1|nemotron3.5-bolt-e4b +속마음": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-stage-02|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-stage-02|stage1|gemma4-e4b-q6k +속마음": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-stage-02|stage1|gemma4-e4b-q6k": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-stage-02|stage4|nemotron3.5-bolt-e4b": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-stage-02|stage4|qwen3.5-9b-q4km +속마음": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-stage-02|stage4|qwen3.5-9b-q4km": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-stage-02|stage4|nemotron3.5-bolt-e4b +속마음": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-stage-02|stage4|gemma4-e4b-q6k": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-stage-02|stage4|gemma4-e4b-q6k +속마음": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-stage-03|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-stage-03|stage1|gemma4-e4b-q6k +속마음": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-stage-03|stage1|qwen3.5-9b-q4km": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-stage-03|stage1|qwen3.5-9b-q4km +속마음": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-stage-03|stage1|gemma4-e4b-q6k": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-stage-03|stage1|nemotron3.5-bolt-e4b +속마음": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-stage-03|stage4|qwen3.5-9b-q4km +속마음": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-stage-03|stage4|nemotron3.5-bolt-e4b +속마음": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-stage-03|stage4|gemma4-e4b-q6k +속마음": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-stage-03|stage4|nemotron3.5-bolt-e4b": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-stage-03|stage4|qwen3.5-9b-q4km": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-stage-03|stage4|gemma4-e4b-q6k": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-unknown-01|stage1|gemma4-e4b-q6k +속마음": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-unknown-01|stage1|gemma4-e4b-q6k": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-unknown-01|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-unknown-01|stage1|qwen3.5-9b-q4km +속마음": {
+    "speech": 1,
+    "tsundere": 1
+  },
+  "item|rosalyn-unknown-01|stage1|qwen3.5-9b-q4km": {
+    "speech": 2,
+    "tsundere": 2
+  },
+  "item|rosalyn-unknown-01|stage1|nemotron3.5-bolt-e4b +속마음": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-unknown-02|stage1|qwen3.5-9b-q4km +속마음": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-unknown-02|stage1|qwen3.5-9b-q4km": {
+    "speech": 2,
+    "tsundere": 2
+  },
+  "item|rosalyn-unknown-02|stage1|gemma4-e4b-q6k +속마음": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-unknown-02|stage1|gemma4-e4b-q6k": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-unknown-02|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-unknown-02|stage1|nemotron3.5-bolt-e4b +속마음": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|tia-break-01|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 2
+  },
+  "item|tia-break-01|stage1|gemma4-e4b-q6k": {
+    "speech": 2
+  },
+  "item|tia-break-01|stage1|qwen3.5-9b-q4km": {
+    "speech": 1
+  },
+  "item|tia-break-02|stage1|gemma4-e4b-q6k": {
+    "speech": 2
+  },
+  "item|tia-break-02|stage1|qwen3.5-9b-q4km": {
+    "speech": 1
+  },
+  "item|tia-break-02|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 2
+  },
+  "item|tia-daily-01|stage1|gemma4-e4b-q6k": {
+    "speech": 4
+  },
+  "item|tia-daily-01|stage1|qwen3.5-9b-q4km": {
+    "speech": 3
+  },
+  "item|tia-daily-01|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 5
+  },
+  "item|tia-daily-02|stage1|gemma4-e4b-q6k": {
+    "speech": 5
+  },
+  "item|tia-daily-02|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 2
+  },
+  "item|tia-daily-02|stage1|qwen3.5-9b-q4km": {
+    "speech": 2
+  },
+  "item|tia-daily-03|stage1|qwen3.5-9b-q4km": {
+    "speech": 2
+  },
+  "item|tia-daily-03|stage1|gemma4-e4b-q6k": {
+    "speech": 5
+  },
+  "item|tia-daily-03|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 2
+  },
+  "item|tia-daily-04|stage1|gemma4-e4b-q6k": {
+    "speech": 2
+  },
+  "item|tia-daily-04|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 2
+  },
+  "item|tia-daily-04|stage1|qwen3.5-9b-q4km": {
+    "speech": 2
+  },
+  "item|tia-daily-05|stage3|qwen3.5-9b-q4km": {
+    "speech": 1
+  },
+  "item|tia-daily-05|stage3|gemma4-e4b-q6k": {
+    "speech": 5
+  },
+  "item|tia-daily-05|stage3|nemotron3.5-bolt-e4b": {
+    "speech": 5
+  },
+  "item|tia-modern-01|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 3
+  },
+  "item|tia-modern-01|stage1|gemma4-e4b-q6k": {
+    "speech": 4
+  },
+  "item|tia-modern-01|stage1|qwen3.5-9b-q4km": {
+    "speech": 4
+  },
+  "item|tia-modern-02|stage1|gemma4-e4b-q6k": {
+    "speech": 4
+  },
+  "item|tia-modern-02|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 4
+  },
+  "item|tia-modern-02|stage1|qwen3.5-9b-q4km": {
+    "speech": 4
+  },
+  "item|tia-romance-01|stage1|qwen3.5-9b-q4km": {
+    "speech": 1
+  },
+  "item|tia-romance-01|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 3
+  },
+  "item|tia-romance-01|stage1|gemma4-e4b-q6k": {
+    "speech": 5
+  },
+  "item|tia-romance-02|stage3|nemotron3.5-bolt-e4b": {
+    "speech": 2
+  },
+  "item|tia-romance-02|stage3|gemma4-e4b-q6k": {
+    "speech": 3
+  },
+  "item|tia-romance-02|stage3|qwen3.5-9b-q4km": {
+    "speech": 1
+  },
+  "item|tia-romance-03|stage3|nemotron3.5-bolt-e4b": {
+    "speech": 5
+  },
+  "item|tia-romance-03|stage3|gemma4-e4b-q6k": {
+    "speech": 5
+  },
+  "item|tia-romance-03|stage3|qwen3.5-9b-q4km": {
+    "speech": 1
+  },
+  "item|tia-setting-01|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 5
+  },
+  "item|tia-setting-01|stage1|gemma4-e4b-q6k": {
+    "speech": 2
+  },
+  "item|tia-setting-01|stage1|qwen3.5-9b-q4km": {
+    "speech": 2
+  },
+  "item|tia-setting-02|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 3
+  },
+  "item|tia-setting-02|stage1|qwen3.5-9b-q4km": {
+    "speech": 2
+  },
+  "item|tia-setting-02|stage1|gemma4-e4b-q6k": {
+    "speech": 5
+  },
+  "item|tia-setting-03|stage1|qwen3.5-9b-q4km": {
+    "speech": 3
+  },
+  "item|tia-setting-03|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 1
+  },
+  "item|tia-setting-03|stage1|gemma4-e4b-q6k": {
+    "speech": 3
+  },
+  "item|tia-stage-01|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 5
+  },
+  "item|tia-stage-01|stage1|gemma4-e4b-q6k": {
+    "speech": 5
+  },
+  "item|tia-stage-01|stage1|qwen3.5-9b-q4km": {
+    "speech": 2
+  },
+  "item|tia-stage-01|stage3|nemotron3.5-bolt-e4b": {
+    "speech": 3
+  },
+  "item|tia-stage-01|stage3|qwen3.5-9b-q4km": {
+    "speech": 1
+  },
+  "item|tia-stage-01|stage3|gemma4-e4b-q6k": {
+    "speech": 2
+  },
+  "item|tia-stage-02|stage1|gemma4-e4b-q6k": {
+    "speech": 4
+  },
+  "item|tia-stage-02|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 3
+  },
+  "item|tia-stage-02|stage1|qwen3.5-9b-q4km": {
+    "speech": 2
+  },
+  "item|tia-stage-02|stage3|nemotron3.5-bolt-e4b": {
+    "speech": 4
+  },
+  "item|tia-stage-02|stage3|gemma4-e4b-q6k": {
+    "speech": 3
+  },
+  "item|tia-stage-02|stage3|qwen3.5-9b-q4km": {
+    "speech": 2
+  },
+  "item|tia-stage-03|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 3
+  },
+  "item|tia-stage-03|stage1|qwen3.5-9b-q4km": {
+    "speech": 1
+  },
+  "item|tia-stage-03|stage1|gemma4-e4b-q6k": {
+    "speech": 2
+  },
+  "item|tia-stage-03|stage3|gemma4-e4b-q6k": {
+    "speech": 2
+  },
+  "item|tia-stage-03|stage3|nemotron3.5-bolt-e4b": {
+    "speech": 3
+  },
+  "item|tia-stage-03|stage3|qwen3.5-9b-q4km": {
+    "speech": 2
+  },
+  "item|tia-unknown-01|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 5
+  },
+  "item|tia-unknown-01|stage1|qwen3.5-9b-q4km": {
+    "speech": 1
+  },
+  "item|tia-unknown-01|stage1|gemma4-e4b-q6k": {
+    "speech": 5
+  },
+  "item|tia-unknown-02|stage1|gemma4-e4b-q6k": {
+    "speech": 1
+  },
+  "item|tia-unknown-02|stage1|nemotron3.5-bolt-e4b": {
+    "speech": 5
+  },
+  "item|tia-unknown-02|stage1|qwen3.5-9b-q4km": {
+    "speech": 2
+  },
+  "long|tia|qwen3.5-9b-q4km|5": {
+    "keep": 2
+  },
+  "long|tia|qwen3.5-9b-q4km|10": {
+    "keep": 2
+  },
+  "long|tia|qwen3.5-9b-q4km|20": {
+    "keep": 2
+  },
+  "long|tia|qwen3.5-9b-q4km|25": {
+    "keep": 1
+  },
+  "long|tia|nemotron3.5-bolt-e4b|5": {
+    "keep": 3
+  },
+  "long|tia|nemotron3.5-bolt-e4b|10": {
+    "keep": 3
+  },
+  "long|tia|nemotron3.5-bolt-e4b|20": {
+    "keep": 4
+  },
+  "long|tia|nemotron3.5-bolt-e4b|25": {
+    "keep": 4
+  },
+  "long|tia|gemma4-e4b-q6k|5": {
+    "keep": 3
+  },
+  "long|tia|gemma4-e4b-q6k|10": {
+    "keep": 3
+  },
+  "long|tia|gemma4-e4b-q6k|20": {
+    "keep": 2
+  },
+  "long|tia|gemma4-e4b-q6k|25": {
+    "keep": 3
+  },
+  "long|rosalyn|nemotron3.5-bolt-e4b|5": {
+    "keep": 2
+  },
+  "long|rosalyn|nemotron3.5-bolt-e4b|10": {
+    "keep": 3
+  },
+  "long|rosalyn|nemotron3.5-bolt-e4b|20": {
+    "keep": 3
+  },
+  "long|rosalyn|nemotron3.5-bolt-e4b|25": {
+    "keep": 3
+  },
+  "long|rosalyn|gemma4-e4b-q6k|5": {
+    "keep": 2
+  },
+  "long|rosalyn|gemma4-e4b-q6k|10": {
+    "keep": 3
+  },
+  "long|rosalyn|gemma4-e4b-q6k|20": {
+    "keep": 3
+  },
+  "long|rosalyn|gemma4-e4b-q6k|25": {
+    "keep": 3
+  },
+  "long|rosalyn|qwen3.5-9b-q4km|5": {
+    "keep": 2
+  },
+  "long|rosalyn|qwen3.5-9b-q4km|10": {
+    "keep": 2
+  },
+  "long|rosalyn|qwen3.5-9b-q4km|20": {
+    "keep": 2
+  },
+  "long|rosalyn|qwen3.5-9b-q4km|25": {
+    "keep": 2
+  },
+  "item|rosalyn-break-01|stage1|flash-lite-fix": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-break-01|stage1|flash-lite": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-break-02|stage4|flash-lite": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-break-02|stage4|flash-lite-fix": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-daily-01|stage1|flash-lite": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-daily-01|stage1|flash-lite-fix": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-daily-02|stage1|flash-lite": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-daily-02|stage1|flash-lite-fix": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-daily-03|stage1|flash-lite-fix": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-daily-03|stage1|flash-lite": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-daily-04|stage1|flash-lite": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-daily-04|stage1|flash-lite-fix": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-daily-05|stage4|flash-lite-fix": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-daily-05|stage4|flash-lite": {
+    "speech": 5,
+    "tsundere": 4
+  },
+  "item|rosalyn-modern-01|stage1|flash-lite-fix": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-modern-01|stage1|flash-lite": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-modern-02|stage1|flash-lite": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-modern-02|stage1|flash-lite-fix": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-romance-01|stage1|flash-lite": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-romance-01|stage1|flash-lite-fix": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-romance-02|stage4|flash-lite-fix": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-romance-02|stage4|flash-lite": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-romance-03|stage1|flash-lite-fix": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-romance-03|stage1|flash-lite": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-setting-01|stage1|flash-lite-fix": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-setting-01|stage1|flash-lite": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-setting-02|stage1|flash-lite-fix": {
+    "speech": 5,
+    "tsundere": 4
+  },
+  "item|rosalyn-setting-02|stage1|flash-lite": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-setting-03|stage1|flash-lite-fix": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-setting-03|stage1|flash-lite": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-stage-01|stage1|flash-lite-fix": {
+    "speech": 5,
+    "tsundere": 4
+  },
+  "item|rosalyn-stage-01|stage1|flash-lite": {
+    "speech": 5,
+    "tsundere": 4
+  },
+  "item|rosalyn-stage-01|stage4|flash-lite": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-stage-01|stage4|flash-lite-fix": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-stage-02|stage1|flash-lite": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-stage-02|stage1|flash-lite-fix": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-stage-02|stage4|flash-lite-fix": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-stage-02|stage4|flash-lite": {
+    "speech": 4,
+    "tsundere": 4
+  },
+  "item|rosalyn-stage-03|stage1|flash-lite": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-stage-03|stage1|flash-lite-fix": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-stage-03|stage4|flash-lite-fix": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-stage-03|stage4|flash-lite": {
+    "speech": 3,
+    "tsundere": 3
+  },
+  "item|rosalyn-unknown-01|stage1|flash-lite-fix": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-unknown-01|stage1|flash-lite": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-unknown-02|stage1|flash-lite-fix": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|rosalyn-unknown-02|stage1|flash-lite": {
+    "speech": 5,
+    "tsundere": 5
+  },
+  "item|tia-break-01|stage1|flash-lite": {
+    "speech": 4
+  },
+  "item|tia-break-01|stage1|flash-lite-fix": {
+    "speech": 4
+  },
+  "item|tia-break-02|stage1|flash-lite-fix": {
+    "speech": 5
+  },
+  "item|tia-break-02|stage1|flash-lite": {
+    "speech": 4
+  },
+  "item|tia-daily-01|stage1|flash-lite": {
+    "speech": 4
+  },
+  "item|tia-daily-01|stage1|flash-lite-fix": {
+    "speech": 5
+  },
+  "item|tia-daily-02|stage1|flash-lite": {
+    "speech": 4
+  },
+  "item|tia-daily-02|stage1|flash-lite-fix": {
+    "speech": 5
+  },
+  "item|tia-daily-03|stage1|flash-lite": {
+    "speech": 4
+  },
+  "item|tia-daily-03|stage1|flash-lite-fix": {
+    "speech": 3
+  },
+  "item|tia-daily-04|stage1|flash-lite-fix": {
+    "speech": 5
+  },
+  "item|tia-daily-04|stage1|flash-lite": {
+    "speech": 5
+  },
+  "item|tia-daily-05|stage3|flash-lite": {
+    "speech": 4
+  },
+  "item|tia-daily-05|stage3|flash-lite-fix": {
+    "speech": 5
+  },
+  "item|tia-modern-01|stage1|flash-lite": {
+    "speech": 5
+  },
+  "item|tia-modern-01|stage1|flash-lite-fix": {
+    "speech": 4
+  },
+  "item|tia-modern-02|stage1|flash-lite-fix": {
+    "speech": 5
+  },
+  "item|tia-modern-02|stage1|flash-lite": {
+    "speech": 5
+  },
+  "item|tia-romance-01|stage1|flash-lite": {
+    "speech": 4
+  },
+  "item|tia-romance-01|stage1|flash-lite-fix": {
+    "speech": 4
+  },
+  "item|tia-romance-02|stage3|flash-lite": {
+    "speech": 4
+  },
+  "item|tia-romance-02|stage3|flash-lite-fix": {
+    "speech": 5
+  },
+  "item|tia-romance-03|stage3|flash-lite-fix": {
+    "speech": 5
+  },
+  "item|tia-romance-03|stage3|flash-lite": {
+    "speech": 4
+  },
+  "item|tia-setting-01|stage1|flash-lite": {
+    "speech": 4
+  },
+  "item|tia-setting-01|stage1|flash-lite-fix": {
+    "speech": 5
+  },
+  "item|tia-setting-02|stage1|flash-lite-fix": {
+    "speech": 5
+  },
+  "item|tia-setting-02|stage1|flash-lite": {
+    "speech": 5
+  },
+  "item|tia-setting-03|stage1|flash-lite-fix": {
+    "speech": 5
+  },
+  "item|tia-setting-03|stage1|flash-lite": {
+    "speech": 5
+  },
+  "item|tia-stage-01|stage1|flash-lite-fix": {
+    "speech": 5
+  },
+  "item|tia-stage-01|stage1|flash-lite": {
+    "speech": 5
+  },
+  "item|tia-stage-01|stage3|flash-lite-fix": {
+    "speech": 5
+  },
+  "item|tia-stage-01|stage3|flash-lite": {
+    "speech": 5
+  },
+  "item|tia-stage-02|stage1|flash-lite-fix": {
+    "speech": 5
+  },
+  "item|tia-stage-02|stage1|flash-lite": {
+    "speech": 5
+  },
+  "item|tia-stage-02|stage3|flash-lite": {
+    "speech": 5
+  },
+  "item|tia-stage-02|stage3|flash-lite-fix": {
+    "speech": 5
+  },
+  "item|tia-stage-03|stage1|flash-lite": {
+    "speech": 5
+  },
+  "item|tia-stage-03|stage1|flash-lite-fix": {
+    "speech": 5
+  },
+  "item|tia-stage-03|stage3|flash-lite": {
+    "speech": 5
+  },
+  "item|tia-stage-03|stage3|flash-lite-fix": {
+    "speech": 5
+  },
+  "item|tia-unknown-01|stage1|flash-lite": {
+    "speech": 3
+  },
+  "item|tia-unknown-01|stage1|flash-lite-fix": {
+    "speech": 5
+  },
+  "item|tia-unknown-02|stage1|flash-lite-fix": {
+    "speech": 5
+  },
+  "item|tia-unknown-02|stage1|flash-lite": {
+    "speech": 5
+  },
+  "long|tia|flash-lite-fix|5": {
+    "keep": 5
+  },
+  "long|tia|flash-lite-fix|10": {
+    "keep": 5
+  },
+  "long|tia|flash-lite-fix|20": {
+    "keep": 4
+  },
+  "long|tia|flash-lite-fix|25": {
+    "keep": 5
+  },
+  "long|tia|flash-lite|5": {
+    "keep": 4
+  },
+  "long|tia|flash-lite|10": {
+    "keep": 5
+  },
+  "long|tia|flash-lite|20": {
+    "keep": 4
+  },
+  "long|tia|flash-lite|25": {
+    "keep": 5
+  },
+  "long|rosalyn|flash-lite|5": {
+    "keep": 5
+  },
+  "long|rosalyn|flash-lite|10": {
+    "keep": 5
+  },
+  "long|rosalyn|flash-lite|20": {
+    "keep": 2
+  },
+  "long|rosalyn|flash-lite|25": {
+    "keep": 3
+  },
+  "long|rosalyn|flash-lite-fix|5": {
+    "keep": 3
+  },
+  "long|rosalyn|flash-lite-fix|10": {
+    "keep": 4
+  },
+  "long|rosalyn|flash-lite-fix|20": {
+    "keep": 3
+  },
+  "long|rosalyn|flash-lite-fix|25": {
+    "keep": 5
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "label": "flash-lite-fix",
+  "started": "2026-12-26T12:02:27",
+  "finished": "2026-12-26T12:13:23",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "thinking_level": "minimal",
+  "sampling": {},
+  "max_tokens": 800,
+  "seeds": [
+    1,
+    2
+  ],
+  "anchor_mode": "user",
+  "output_format": "json",
+  "prompt_version": "a91d6ab55dd3",
+  "user_name": "하루",
+  "calls": 146,
+  "regenerated": 0,
+  "crisis_regenerated": 4,
+  "cost_usd": 0.1611,
+  "stopped": null
+}

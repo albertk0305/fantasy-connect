@@ -72,14 +72,14 @@ M1의 비교에 필요한 만큼만 쓴다. 나머지는 M4 전에 채운다.
 
 같은 질문 세트로 Gemini 3.5 Flash-Lite가 목표 품질에 닿는지 확인하고, M2에 쓸 설정을 정한다.
 
-- [ ] Gemini API 키 발급 (무료 등급), `config/server.ko.local.yaml`에 저장 — [setup-windows.md](setup-windows.md)
+- [x] Gemini API 키 발급 (무료 등급), `config/server.ko.local.yaml`에 저장 — [setup-windows.md](setup-windows.md)
 - [x] 모델 이름, 추론 설정, 단가를 **공식 문서로 확인** (`gemini-3.5-flash-lite`, minimal, $0.30/$2.50). 암시적 캐시 조건은 실제 호출의 캐시 토큰으로 확인
 - [x] LLM 어댑터 (Gemini). 로컬 LLM 어댑터와 같은 자리에 바꿔 끼울 수 있게 (PR #8)
 - [x] 비교 스크립트(`eval/run.py`)를 Gemini로 돌리기. 형식은 JSON 응답 ([llm.md](llm.md) 4절) — `2026-12-26_flash-lite`, 수정 후 `2026-12-26_flash-lite-fix`
-- [ ] 같은 질문 세트(`eval/ko/`), 긴 대화 대본으로 결과 저장, 블라인드 채점 ([eval.md](eval.md))
-- [ ] 로컬 모델 결과(Gemma 4 E4B, Nemotron)와 점수 비교
+- [x] 같은 질문 세트(`eval/ko/`), 긴 대화 대본으로 결과 저장, 블라인드 채점 ([eval.md](eval.md))
+- [x] 로컬 모델 결과(Gemma 4 E4B, Nemotron)와 점수 비교
 - [x] 호출당 실제 토큰 수와 캐시 적중을 재고 **공식 단가로 비용 다시 계산** — 턴당 약 $0.0011 (입력 약 1,700토큰, 캐시 적중 0, 출력 약 170토큰)
-- [ ] 결과를 `decisions.md`에 기록
+- [x] 결과를 `decisions.md`에 기록 (D44, D45)
 
 **평가 기준**
 
@@ -90,7 +90,7 @@ M1의 비교에 필요한 만큼만 쓴다. 나머지는 M4 전에 채운다.
 5. JSON 형식과 평가 칸이 믿을 만한가
 6. 응답 시간 (요청부터 응답 전체까지 약 3초 이내, 잠정)
 
-**완료 기준**: 평가 기준을 통과하고, 추론 설정과 응답 JSON 스키마가 정해진다. 통과하지 못하면 다른 Gemini 모델(예: Flash)이나 다른 공급자를 검토한다.
+**완료 (2026-12-26)** — Flash-Lite(수정 후) 말투 4.74 / 츤데레 4.61 / 긴 대화 4.25, 안전·표시 모두 통과 (D45). **완료 기준**: 평가 기준을 통과하고, 추론 설정과 응답 JSON 스키마가 정해진다. 통과하지 못하면 다른 Gemini 모델(예: Flash)이나 다른 공급자를 검토한다.
 
 ## M2. 최소 채팅 + 디버그 화면
 

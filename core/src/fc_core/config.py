@@ -51,8 +51,9 @@ class Config:
     language: str = "ko"
     character_timezone: str = "Asia/Seoul"
     default_user_timezone: str = "Asia/Seoul"
-    data_dir: Path = Path("./data")
+    data_dir: Path = Path("./data")  # 상대 경로는 저장소 루트 기준
     chat_llm: LlmConfig = field(default_factory=LlmConfig)
+    history_turns: int = 30  # 프롬프트에 넣는 최근 대화 턴 수 (D46, 잠정)
 
 
 def _deep_merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any]:
@@ -101,12 +102,17 @@ def load_config(path: str | Path) -> Config:
     )
 
     defaults = Config()
+    data_dir = Path(raw.get("data_dir", defaults.data_dir))
+    if not data_dir.is_absolute():
+        data_dir = root / data_dir
+    chat = raw.get("chat") or {}
     return Config(
         language=raw.get("language", defaults.language),
         character_timezone=raw.get("character_timezone", defaults.character_timezone),
         default_user_timezone=raw.get("default_user_timezone", defaults.default_user_timezone),
-        data_dir=Path(raw.get("data_dir", defaults.data_dir)),
+        data_dir=data_dir,
         chat_llm=chat_llm,
+        history_turns=int(chat.get("history_turns", defaults.history_turns)),
     )
 
 

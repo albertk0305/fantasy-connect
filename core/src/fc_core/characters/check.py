@@ -1,6 +1,6 @@
 """캐릭터 정의서 검사 (docs/character-guide.md 7절).
 
-구조 검사는 순수 함수라 llama-server 없이 돌아간다.
+구조 검사는 순수 함수라 API 없이 돌아간다.
 토큰 수는 프롬프트 조립기가 생기기 전까지 섹션을 YAML 텍스트로 덤프해 잰다 (근사치).
 """
 
@@ -15,9 +15,10 @@ import yaml
 
 EMOTION_RANGE = (7, 10)
 STAGE_RANGE = (3, 5)
-EXAMPLE_RANGE = (3, 5)
-ALWAYS_BUDGET = 1500
-CONDITIONAL_BUDGET = 800
+# 분량 예산은 docs/character-guide.md 3절 (D46: Gemini 전환 후 넉넉하게)
+EXAMPLE_RANGE = (6, 8)
+ALWAYS_BUDGET = 2500
+CONDITIONAL_BUDGET = 1000
 ANCHOR_RANGE = (20, 40)
 
 # M1 최소판에서 반드시 채워야 하는 항목. 나머지(장면, 일정, 서운함, 연인, 고백)는 M4 전까지 경고만 낸다.

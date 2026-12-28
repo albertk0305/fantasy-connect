@@ -3,5 +3,14 @@
   "status.checking": "연결을 확인하는 중…",
   "status.ok": "마법 연결이 준비되었어요.",
   "status.llmDown": "마력이 흐트러져서 연결이 잘 안 돼요.",
-  "status.serverDown": "연결할 수 없어요. 잠시 후 다시 시도해 주세요."
+  "status.serverDown": "연결할 수 없어요. 잠시 후 다시 시도해 주세요.",
+  "chat.placeholder": "메시지를 입력하세요",
+  "chat.send": "보내기",
+  "chat.typing": "입력 중…",
+  "chat.empty": "아직 나눈 이야기가 없어요. 먼저 말을 걸어 보세요.",
+  "chat.debug": "디버그",
+  "error.llm_failed": "마력이 흐트러져서 연결이 잘 안 돼요. 같은 말을 다시 보내 주세요.",
+  "error.rate_limited": "마력이 잠깐 바닥났어요. 조금 뒤에 다시 보내 주세요.",
+  "error.bad_message": "보낼 수 없는 메시지예요. 1000자 안으로 써 주세요.",
+  "error.unknown": "연결할 수 없어요. 잠시 후 다시 시도해 주세요."
 }

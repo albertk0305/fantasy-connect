@@ -78,7 +78,11 @@ PowerShell이 스크립트 실행을 막으면, 한 번만 실행한다:
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 ```
 
-브라우저에서 `http://localhost:5173`을 열어 "마법 연결이 준비되었어요."가 보이면 프론트 → server 연결과 API 키 설정까지 된 것이다 (실제 호출 확인은 5절의 `check_gemini.py`).
+브라우저에서 `http://localhost:5173`을 열면 채팅 화면이 나온다. 위쪽에서 캐릭터를 고르고 말을 걸면 된다.
+
+- 대화 기록은 `data/fantasy-connect.db`에 저장된다 (git 제외). 지워도 새로 만들어진다.
+- 오른쪽 위 "디버그" (`http://localhost:5173/#/debug`): 턴마다 프롬프트 전체, 토큰과 캐시, 비용, 평가, 재생성 이유를 본다. 관계 단계와 유저 이름을 바꾸고 대화를 초기화할 수도 있다. 이 PC에서 열 때만 보인다.
+- 개발 중에는 **무료 등급 키**를 쓴다. 무료 등급은 입력이 Google 제품 개선에 쓰일 수 있으므로 개인적인 이야기는 넣지 않는다.
 
 ## 7. 확인 스크립트
 

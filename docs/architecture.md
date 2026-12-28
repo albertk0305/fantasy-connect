@@ -21,7 +21,7 @@
                                         ▼
          ┌──────────────────────────────────────────┐
          │ server (FastAPI)            127.0.0.1:8000 │
-         │  정적 파일, API + SSE, 인증                  │
+         │  정적 파일, API (JSON), 인증                 │
          │  ┌──────────────────────────────────────┐ │
          │  │ core                                 │ │
          │  │  프롬프트 조립, 응답 검증, 기억, 관계,    │ │
@@ -46,7 +46,7 @@
 | 구성 요소 | 선택 |
 |---|---|
 | 프론트엔드 | Svelte + TypeScript + Vite |
-| 서버 | Python + FastAPI, 말풍선 전달은 SSE |
+| 서버 | Python + FastAPI, 응답은 JSON 한 번 (D47) |
 | 코어 | Python 패키지 (웹 프레임워크 의존 없음) |
 | Python 환경 | uv |
 | 대화 모델 | Gemini API, **Gemini 3.5 Flash-Lite**, 추론(thinking) 최소. 자세한 것은 `llm.md` |
@@ -61,18 +61,17 @@
 | 계층 | 맡는 일 |
 |---|---|
 | `core` | 정의서 로드, 프롬프트 조립, LLM 호출(어댑터), 응답 검증과 재생성, 말풍선 분할, 세션과 마력 게이지, 하루 사용량, 기억, 관계, DB 접근 |
-| `server` | HTTP API, SSE 변환, 인증, 정적 파일 |
+| `server` | HTTP API, 인증, 정적 파일 |
 
 `core`가 지킬 규칙:
 
 - 웹 프레임워크를 import하지 않는다.
 - 입력은 `user_id`, `thread_id`, 메시지 텍스트 같은 평범한 값으로 받는다.
-- 응답은 말풍선 이벤트를 내보내는 비동기 제너레이터로 준다. SSE로 바꾸는 것은 `server`의 일이다.
-- 경로, 주소, 언어, **현재 시각**은 주입받는다 (시각을 바꿔가며 테스트하기 위해).
+- 응답은 저장된 말풍선 목록으로 준다 (D47). HTTP로 바꾸는 것은 `server`의 일이다.
+- 경로, 주소, 언어, **현재 시각**은 주입받는다 (시각을 바꿔가며 테스트하기 위해. 시각은 M4부터).
 
 ```python
-async for event in core.chat(thread_id, user_text, now=...):
-    ...  # server가 event를 SSE로 바꿔 전달
+result = await chat.send(user_id, character_id, user_text)   # fc_core.chat.ChatService
 ```
 
 ## 5. LLM 호출
@@ -88,6 +87,7 @@ async for event in core.chat(thread_id, user_text, now=...):
 
 - 토큰 단위 스트리밍은 하지 않는다. 서버가 응답 전체를 받아 **검증한 뒤** 말풍선을 차례로 보낸다.
 - 프론트는 말풍선 사이에 짧은 "입력 중..." 간격을 두고 하나씩 보여준다. 메신저처럼 보이게 하면서, 검증 전의 응답이 화면에 나가지 않게 한다.
+- 그래서 SSE 없이 **POST 한 번에 응답 전체를 JSON으로** 받는다 (D47). 간격은 프론트가 말풍선 길이에 따라 0.5~2초로 정한다. API는 [api.md](api.md).
 
 ### 5.3 검증과 재생성
 
@@ -136,7 +136,7 @@ async for event in core.chat(thread_id, user_text, now=...):
    h. 관계 규칙 적용 (친밀도, 상처받음, 고백), 표시 처리 (작별, 위기)
    i. 응답 저장, 마력 게이지 차감, 사용량 +1
    j. 말풍선 이벤트 발행
-4. server: 말풍선 이벤트를 SSE로 전달
+4. server: 저장된 응답(말풍선 목록)을 JSON으로 돌려준다 (D47)
 5. 프론트: "입력 중..." → 말풍선마다 이미지 교체 → 텍스트 표시
 6. 작별이거나 게이지가 다 찼으면 세션 종료
 ```
@@ -155,9 +155,9 @@ async for event in core.chat(thread_id, user_text, now=...):
 
 ### 6.2 연결이 끊겼을 때
 
-- 휴대폰 화면이 꺼지는 등으로 SSE 연결이 끊겨도 **서버는 응답을 끝까지 받아 저장한다.** 마력 게이지, 관계 등 이후 처리도 그대로 진행한다.
+- 휴대폰 화면이 꺼지는 등으로 연결이 끊겨도 **서버는 응답을 끝까지 받아 저장한다.** 마력 게이지, 관계 등 이후 처리도 그대로 진행한다.
 - 프론트는 다시 연결되면 마지막으로 받은 메시지 이후의 말풍선을 불러온다.
-- 응답을 기다리는 동안 몇 초마다 "입력 중" 신호를 보내, 데이터가 없는 연결을 끊는 프록시(Cloudflare 등)에 연결이 끊기지 않게 한다.
+- 응답은 시간 제한(20초) 안에 끝나므로, 데이터 없는 연결을 끊는 프록시(Cloudflare, 약 100초) 문제는 생기지 않는다. 나중에 오래 걸리는 처리가 생기면 SSE를 다시 검토한다.
 
 ### 6.3 오류
 
@@ -209,7 +209,7 @@ fantasy-connect/
 │   ├── relationship/      친밀도, 단계, 상처받음, 고백
 │   └── db/                스키마, 접근 코드
 ├── server/src/fc_server/  FastAPI
-│   ├── api/               엔드포인트, SSE 변환
+│   ├── api/               엔드포인트
 │   └── auth/              공용 코드, 닉네임/PIN, 로그인 쿠키, 동의 기록
 ├── frontend/              Svelte 앱
 │   └── src/locales/       UI 문구 (ko.json)
@@ -234,7 +234,8 @@ fantasy-connect/
 | `characters` | 선택 화면에 보여줄 캐릭터 목록 |
 | `character_timezone` | `Asia/Seoul` (두 세계의 시간이 같이 흐르는 기준) |
 | `default_user_timezone` | `Asia/Seoul` |
-| `data_dir` | `./data` |
+| `data_dir` | `./data` (저장소 루트 기준) |
+| `chat.history_turns` | `30` (프롬프트에 넣는 최근 대화, D46) |
 | `chat_llm.provider` | `gemini` |
 | `chat_llm.model_config` | `models/<모델>.yaml` |
 | `chat_llm.api_key` | 로컬 설정에만 (`config/server.ko.local.yaml`) |
